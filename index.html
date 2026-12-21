@@ -1,152 +1,655 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shimaa | UI/UX Designer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Shimaa Alhalabi — UI/UX Designer</title>
+<meta name="description" content="UI/UX designer: mobile apps, websites and landing pages">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0d12;
+    --surface: #16161f;
+    --surface-2: #1f1f2b;
+    --text: #f3f3f7;
+    --muted: #9a9aae;
+    --accent: #a78bfa;
+    --accent-2: #f472b6;
+    --radius: 20px;
+    --max: 1200px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Cairo', 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 110px 0; }
+  .eyebrow {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .5px;
+    margin-bottom: 12px;
+  }
+  h1, h2, h3 { line-height: 1.25; font-weight: 800; }
+  h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 14px; }
+  .section-head { margin-bottom: 52px; max-width: 620px; }
+  .section-head p { color: var(--muted); font-size: 17px; }
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  /* Nav */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(13,13,18,.7);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font-weight: 800; font-size: 20px; }
+  .logo span { color: var(--accent); }
+  .nav ul { display: flex; gap: 28px; list-style: none; }
+  .nav ul a { color: var(--muted); font-size: 15px; transition: color .2s; }
+  .nav ul a:hover { color: var(--text); }
+  .nav-end { display: flex; align-items: center; gap: 12px; }
+  .lang-btn {
+    background: var(--surface-2); border: 1px solid rgba(255,255,255,.12); color: var(--text);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; font-family: inherit;
+    font-weight: 700; font-size: 14px; transition: border-color .2s;
+  }
+  .lang-btn:hover { border-color: var(--accent); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 26px; border-radius: 999px;
+    font-weight: 700; font-size: 15px; border: 1px solid transparent;
+    cursor: pointer; font-family: inherit; transition: transform .2s, background .2s, border-color .2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost { border-color: rgba(255,255,255,.18); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 26px; cursor: pointer; }
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #faf9f6;
-      color: #20202a;
-      padding: 30px 8%;
-    }
+  /* Hero */
+  .hero { padding-top: 160px; min-height: 100vh; display: flex; align-items: center; position: relative; }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(120px); opacity: .35; z-index: -1;
+  }
+  .hero::before { width: 500px; height: 500px; background: var(--accent); top: 10%; right: -120px; }
+  .hero::after { width: 420px; height: 420px; background: var(--accent-2); bottom: 0; left: -100px; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: center; }
+  .hero h1 { font-size: clamp(40px, 6vw, 68px); margin-bottom: 20px; }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p.lead { color: var(--muted); font-size: 19px; max-width: 540px; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-card {
+    aspect-ratio: 4/5; border-radius: 28px;
+    background: linear-gradient(160deg, #2a2050, #0f0f1a 60%, #3a1d3a);
+    border: 1px solid rgba(255,255,255,.08);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .hero-card h3 { font-size: 24px; }
+  .hero-card p { color: var(--muted); font-size: 15px; }
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 0;
-    }
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid rgba(255,255,255,.06);
+    border-radius: var(--radius); padding: 32px;
+    transition: transform .3s, border-color .3s;
+  }
+  .card:hover { transform: translateY(-6px); border-color: rgba(167,139,250,.5); }
+  .icon {
+    width: 52px; height: 52px; border-radius: 14px; margin-bottom: 20px;
+    background: linear-gradient(135deg, rgba(167,139,250,.25), rgba(244,114,182,.25));
+    display: flex; align-items: center; justify-content: center; font-size: 24px;
+  }
+  .card h3 { font-size: 20px; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 15px; }
 
-    .logo {
-      font-size: 24px;
-      font-weight: bold;
-    }
+  /* Work */
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+  .filter {
+    padding: 10px 22px; border-radius: 999px; cursor: pointer;
+    background: var(--surface); border: 1px solid rgba(255,255,255,.08);
+    color: var(--muted); font-family: inherit; font-weight: 600; font-size: 14px;
+    transition: all .2s;
+  }
+  .filter.active, .filter:hover { color: #fff; border-color: var(--accent); background: rgba(167,139,250,.15); }
+  .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .project {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    background: var(--surface); border: 1px solid rgba(255,255,255,.06);
+    cursor: pointer; transition: transform .3s;
+  }
+  .project:hover { transform: translateY(-6px); }
+  .project-thumb {
+    aspect-ratio: 4/3; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 56px; font-weight: 800; color: rgba(255,255,255,.85);
+  }
+  .project-thumb::after {
+    content: '+'; position: absolute; inset: 0;
+    background: rgba(13,13,18,.6); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .3s; font-size: 17px;
+  }
+  .project:hover .project-thumb::after { opacity: 1; }
+  .project-info { padding: 22px 24px 26px; }
+  .project-tag { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .project-info h3 { font-size: 20px; margin: 6px 0 6px; }
+  .project-info p { color: var(--muted); font-size: 14px; }
+  .project.hidden { display: none; }
 
-    nav a {
-      text-decoration: none;
-      color: #20202a;
-      margin-left: 25px;
-    }
+  /* Modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,.75); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal.open { display: flex; }
+  .modal-box {
+    background: var(--surface); border-radius: 28px; max-width: 640px; width: 100%;
+    padding: 40px; position: relative; border: 1px solid rgba(255,255,255,.08);
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal-close {
+    position: absolute; top: 16px; left: 16px; background: var(--surface-2); border: 0;
+    color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 18px;
+  }
+  .modal-preview { height: 200px; border-radius: 18px; margin-bottom: 24px; }
+  .modal-box h3 { font-size: 26px; margin-bottom: 10px; }
+  .modal-box p { color: var(--muted); margin-bottom: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--surface-2); padding: 6px 14px; border-radius: 999px; font-size: 13px; color: var(--muted); }
 
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      max-width: 850px;
-    }
+  /* Process */
+  .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step { padding: 28px; border-top: 2px solid var(--accent); }
+  .step .num { font-family: 'Inter', sans-serif; font-weight: 800; color: var(--accent-2); font-size: 14px; }
+  .step h3 { font-size: 19px; margin: 8px 0; }
+  .step p { color: var(--muted); font-size: 15px; }
 
-    .tag {
-      color: #a15bc2;
-      font-weight: bold;
-      margin-bottom: 25px;
-    }
+  /* About */
+  .about p { color: var(--muted); font-size: 17px; margin-bottom: 16px; }
+  .skills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .skills .chip { font-size: 14px; padding: 8px 16px; color: var(--text); }
 
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.1;
-      margin-bottom: 25px;
-    }
+  /* Contact */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+  .contact-info p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
+  .contact-link { display: block; font-size: 18px; font-weight: 700; margin-bottom: 14px; color: var(--text); }
+  .contact-link small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; }
+  form { display: grid; gap: 16px; }
+  label { font-size: 14px; color: var(--muted); display: grid; gap: 8px; }
+  input, textarea, select {
+    background: var(--surface); border: 1px solid rgba(255,255,255,.08); color: var(--text);
+    padding: 14px 18px; border-radius: 14px; font-family: inherit; font-size: 15px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 140px; resize: vertical; }
 
-    h1 span {
-      color: #a15bc2;
-    }
+  footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: 14px; }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
 
-    .description {
-      color: #666;
-      font-size: 18px;
-      line-height: 1.8;
-      max-width: 550px;
-      margin-bottom: 35px;
-    }
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.visible { opacity: 1; transform: none; }
 
-    .button {
-      display: inline-block;
-      background: #20202a;
-      color: white;
-      text-decoration: none;
-      padding: 16px 28px;
-      border-radius: 30px;
-      width: fit-content;
-    }
+  /* Hero photo: blob with gradient border, zooms on hover */
+  .photo-blob {
+    width: min(100%, 360px); aspect-ratio: 1/1; justify-self: start;
+    padding: 0; border: 0; overflow: hidden; cursor: pointer;
+    border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa 50%, #f472b6);
+    transition: border-radius .6s ease;
+  }
+  .photo-blob img {
+    position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px);
+    object-fit: cover; object-position: center top; z-index: 0;
+    border-radius: inherit; transition: transform .6s ease, object-position .6s ease;
+  }
+  .photo-shade {
+    position: absolute; inset: 6px; border-radius: inherit; z-index: 1;
+    background: linear-gradient(to top, rgba(13,13,18,.95), rgba(13,13,18,.1) 55%, transparent);
+  }
+  .photo-text { position: relative; z-index: 2; padding: 28px; }
+  .photo-blob:hover img { transform: scale(1.18); object-position: center 22%; }
 
-    .projects {
-      padding: 70px 0;
-    }
+  /* Project gallery */
+  .gallery { display: flex; gap: 14px; overflow-x: auto; margin-bottom: 24px; padding-bottom: 8px; }
+  .gallery:empty { display: none; }
+  .gallery img { height: 380px; width: auto; flex: 0 0 auto; border-radius: 22px; border: 1px solid rgba(255,255,255,.08); }
+  .modal-box .gallery { margin-top: 40px; }
+  .gallery .shot { flex: 0 0 auto; width: 300px; height: 420px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #fff; }
+  .gallery .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; border-radius: 0; }
 
-    .projects h2 {
-      font-size: 36px;
-      margin-bottom: 20px;
-    }
-
-    footer {
-      padding: 35px 0;
-      color: #777;
-      border-top: 1px solid #ddd;
-    }
-
-    @media (max-width: 600px) {
-      body {
-        padding: 20px 6%;
-      }
-
-      nav a {
-        margin-left: 10px;
-        font-size: 13px;
-      }
-    }
-  </style>
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .services-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 800px) {
+    section { padding: 80px 0; }
+    .nav ul { display: none; position: absolute; top: 72px; right: 0; left: 0; flex-direction: column; gap: 0;
+      background: var(--surface); padding: 12px 24px; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .nav ul.open { display: flex; }
+    .nav ul li a { display: block; padding: 12px 0; }
+    .menu-btn { display: block; }
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-card { aspect-ratio: 4/3; }
+  }
+  @media (max-width: 560px) {
+    .services-grid, .process-grid, .work-grid { grid-template-columns: 1fr; }
+    .hero-actions .btn { flex: 1; justify-content: center; }
+  }
+</style>
 </head>
-
 <body>
 
-  <nav>
-    <div class="logo">Shimaa.</div>
-
-    <div>
-      <a href="#home">Home</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
+<header>
+  <nav class="container nav">
+    <a href="#" class="logo" data-i18n-html="logo">شيماء<span>.</span></a>
+    <ul id="menu">
+      <li><a href="#about" data-i18n="nav_about">عني</a></li>
+      <li><a href="#services" data-i18n="nav_services">خدماتي</a></li>
+      <li><a href="#work" data-i18n="nav_work">أعمالي</a></li>
+      <li><a href="#process" data-i18n="nav_process">طريقة عملي</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">تواصل معي</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="lang-btn" id="langBtn" aria-label="Change language">English</button>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
     </div>
   </nav>
+</header>
 
-  <section class="hero" id="home">
-    <p class="tag">HELLO, I'M SHIMAA 👋</p>
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="hero_eyebrow">مصممة UI/UX</span>
+      <h1 data-i18n-html="hero_title">أصمم تجارب رقمية <span class="grad">تعيش في يد المستخدم</span></h1>
+      <p class="lead" data-i18n="hero_lead">أساعد الشركات والمشاريع الناشئة على بناء تطبيقات موبايل ومواقع وصفحات هبوط سهلة الاستخدام، جميلة المظهر، ومبنية على أبحاث حقيقية للمستخدم.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary" data-i18n="hero_btn1">شاهدي أعمالي</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero_btn2">تواصلي معي</a>
+      </div>
+    </div>
+    <div class="hero-card photo-blob reveal">
+      <img src="shimaa.webp" alt="شيماء الحلبي">
+      <div class="photo-shade"></div>
+      <div class="photo-text">
+        <h3>UI/UX Designer</h3>
+        <p data-i18n="card_tags">تطبيقات • مواقع • صفحات هبوط</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h1>
-      Designing digital
-      <span>experiences</span>
-      that matter.
-    </h1>
+<!-- About -->
+<section id="about">
+  <div class="container" style="max-width: 800px">
+    <div class="about reveal">
+      <span class="eyebrow" data-i18n="about_eyebrow">عني</span>
+      <h2 data-i18n="about_title">مرحباً، أنا شيماء الحلبي</h2>
+      <p data-i18n="about_p1">مصممة واجهات وتجربة مستخدم، أؤمن أن التصميم الجيد هو الذي يختفي أمام المستخدم ويترك وراءه تجربة سلسة وواضحة.</p>
+      <p data-i18n="about_p2">أعمل مع الفرق والعملاء من الفكرة الأولى حتى الإطلاق: البحث، والـ User Flow، والـ Wireframes، والتصميم البصري، ثم تجهيز الملفات للمطورين.</p>
+      <div class="skills">
+        <span class="chip">Figma</span>
+        <span class="chip">User Research</span>
+        <span class="chip">Wireframing</span>
+        <span class="chip">Prototyping</span>
+        <span class="chip">Design Systems</span>
+        <span class="chip">Usability Testing</span>
+        <span class="chip">Motion UI</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <p class="description">
-      I'm a UI/UX Designer passionate about creating
-      meaningful, intuitive and beautiful digital
-      experiences.
-    </p>
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="services_eyebrow">خدماتي</span>
+      <h2 data-i18n="services_title">ماذا أقدم؟</h2>
+      <p data-i18n="services_lead">حلول تصميمية متكاملة تبدأ من فهم المستخدم وتنتهي بواجهة جاهزة للتطوير.</p>
+    </div>
+    <div class="services-grid">
+      <div class="card reveal"><div class="icon">📱</div><h3 data-i18n="s1t">تصميم تطبيقات الموبايل</h3><p data-i18n="s1p">تجربة مستخدم متكاملة لتطبيقات iOS و Android مع تصميم واجهات واضح وسهل.</p></div>
+      <div class="card reveal"><div class="icon">🖥️</div><h3 data-i18n="s2t">تصميم المواقع الإلكترونية</h3><p data-i18n="s2p">مواقع متجاوبة تعرض المحتوى بوضوح وتساعد الزوار على الوصول لهدفهم بسرعة.</p></div>
+      <div class="card reveal"><div class="icon">🚀</div><h3 data-i18n="s3t">صفحات الهبوط</h3><p data-i18n="s3p">صفحات مصممة لتحويل الزوار إلى عملاء، مع تركيز على العنوان والدعوة للإجراء.</p></div>
+      <div class="card reveal"><div class="icon">🧭</div><h3 data-i18n="s4t">تجربة المستخدم UX</h3><p data-i18n="s4p">أبحاث المستخدمين، خرائط الرحلة، والنماذج الأولية (Prototypes) لاختبار الأفكار مبكراً.</p></div>
+    </div>
+  </div>
+</section>
 
-    <a href="#work" class="button">Explore My Work ↗</a>
-  </section>
+<!-- Work -->
+<section id="work">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="work_eyebrow">أعمالي</span>
+      <h2 data-i18n="work_title">مشاريع مختارة</h2>
+      <p data-i18n="work_lead">اضغطي على أي مشروع لمعرفة الفكرة والتحديات والنتائج.</p>
+    </div>
+    <div class="filters reveal" id="filters">
+      <button class="filter active" data-filter="all" data-i18n="f_all">الكل</button>
+      <button class="filter" data-filter="mobile" data-i18n="f_mobile">تطبيقات موبايل</button>
+      <button class="filter" data-filter="web" data-i18n="f_web">مواقع إلكترونية</button>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+  </div>
+</section>
 
-  <section class="projects" id="work">
-    <h2>Selected Work.</h2>
-    <p>Some of my creative projects are coming soon.</p>
-  </section>
+<!-- Process -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow" data-i18n="process_eyebrow">طريقة عملي</span>
+      <h2 data-i18n="process_title">من الفكرة إلى الإطلاق</h2>
+      <p data-i18n="process_lead">عملية واضحة تضمن أن كل قرار تصميمي له سبب.</p>
+    </div>
+    <div class="process-grid">
+      <div class="step reveal"><div class="num">01</div><h3 data-i18n="st1t">الاكتشاف</h3><p data-i18n="st1p">فهم الهدف، الجمهور، والمنافسين.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3 data-i18n="st2t">التخطيط</h3><p data-i18n="st2p">رحلة المستخدم والهيكل (Wireframes).</p></div>
+      <div class="step reveal"><div class="num">03</div><h3 data-i18n="st3t">التصميم</h3><p data-i18n="st3p">واجهات بصرية ونظام ألوان وخطوط متناسق.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3 data-i18n="st4t">الاختبار والتسليم</h3><p data-i18n="st4p">اختبار مع المستخدمين وتسليم الملفات للمطورين.</p></div>
+    </div>
+  </div>
+</section>
 
-  <footer id="contact">
-    <p>Let's create something meaningful together.</p>
-    <p>© 2026 Shimaa. All rights reserved.</p>
-  </footer>
+<!-- Contact -->
+<section id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow" data-i18n="contact_eyebrow">تواصل معي</span>
+      <h2 data-i18n="contact_title">لنبدأ مشروعك</h2>
+      <p data-i18n="contact_lead">عندك فكرة تطبيق أو موقع أو صفحة هبوط؟ أرسلي لي التفاصيل وسأرد عليك خلال يومي عمل.</p>
+      <a class="contact-link" href="mailto:shimaa.mohamedamer2003@gmail.com">shimaa.mohamedamer2003@gmail.com<small data-i18n="c_mail">البريد الإلكتروني</small></a>
+      <a class="contact-link" href="https://wa.me/970569423284" target="_blank" rel="noopener">+970 569 423 284<small data-i18n="c_wa">واتساب</small></a>
+      <a class="contact-link" href="https://dribbble.com/" target="_blank" rel="noopener">Dribbble<small data-i18n="c_dribbble">معرض أعمالي</small></a>
+      <a class="contact-link" href="https://www.behance.net/" target="_blank" rel="noopener">Behance<small data-i18n="c_behance">دراسات الحالة</small></a>
+    </div>
+    <form class="reveal" id="contactForm">
+      <label><span data-i18n="f_name">الاسم</span>
+        <input type="text" name="name" required data-i18n-ph="f_name_ph" placeholder="اسمك">
+      </label>
+      <label><span data-i18n="f_email">البريد الإلكتروني</span>
+        <input type="email" name="email" required placeholder="name@example.com">
+      </label>
+      <label><span data-i18n="f_type">نوع المشروع</span>
+        <select name="type">
+          <option data-i18n="opt1">تطبيق موبايل</option>
+          <option data-i18n="opt2">موقع إلكتروني</option>
+          <option data-i18n="opt3">صفحة هبوط</option>
+          <option data-i18n="opt4">أخرى</option>
+        </select>
+      </label>
+      <label><span data-i18n="f_msg">تفاصيل المشروع</span>
+        <textarea name="message" required data-i18n-ph="f_msg_ph" placeholder="أخبرني عن مشروعك وأهدافه..."></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit" style="justify-content:center" data-i18n="btn_send">إرسال الرسالة</button>
+    </form>
+  </div>
+</section>
 
+<footer>
+  <div class="container">
+    <span data-i18n="footer">© 2026 شيماء الحلبي. جميع الحقوق محفوظة.</span>
+  </div>
+</footer>
+
+<!-- Project modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-preview" id="modalPreview"></div>
+    <div class="gallery" id="modalGallery"></div>
+    <span class="project-tag" id="modalTag"></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalDesc"></p>
+    <div class="chips" id="modalChips"></div>
+  </div>
+</div>
+
+<script>
+  /* ===== بيانات الأعمال: عدّلي هذه القائمة بمشاريعك الحقيقية ===== */
+  const projects = [
+    {
+      title: "هديتي ديلفري",
+      type: "mobile",
+      typeLabel: "تطبيق موبايل",
+      desc: "تطبيق الدلفري ضمن منصة هديتي التي تربط متاجر الهدايا في قطاع غزة بالمشترين. تصميم شاشات السائق: الطلب النشط، والطلبات القريبة، والخريطة، وتسجيل الدخول واستعادة كلمة المرور.",
+      en: { title: "Hediyti Delivery", typeLabel: "Mobile app", desc: "The delivery app within the Hediyti platform, which connects gift stores in the Gaza Strip with buyers. Driver screens: active delivery, nearby orders, map, and login with password recovery." },
+      tools: ["UI Design", "Mobile App"],
+      gradient: "linear-gradient(135deg,#ff7a59,#ff3d7f)",
+      initials: "📱",
+      cover: "hediyti-mockup.webp",
+      images: ["hediyti-mockup.webp"]
+    },
+    {
+      title: "هديتي — موقع العملاء",
+      type: "web",
+      typeLabel: "موقع إلكتروني",
+      desc: "الموقع الذي يتصفح منه المشتري متاجر الهدايا في غزة ويختار هديته ويرسلها لأحبابه. يضم الصفحة الرئيسية، وصفحة جميع المنتجات، وصفحة عن هديتي.",
+      en: { title: "Hediyti — Customer Website", typeLabel: "Website", desc: "The website where buyers browse gift stores in Gaza, choose a gift and send it to loved ones. It includes the home page, the all products page, and the About Hediyti page." },
+      tools: ["UI Design", "Web Design"],
+      gradient: "linear-gradient(135deg,#6366f1,#a78bfa)",
+      initials: "🖥️",
+      cover: "hediyti-web-mockup.webp",
+      images: ["hediyti-web-mockup.webp"],
+      shots: ["web-home.webp", "web-about.webp", "web-stores.webp", "web-products.webp"]
+    },
+    {
+      title: "لوحة إدارة هديتي",
+      type: "web",
+      typeLabel: "لوحة تحكم",
+      desc: "لوحة الإدارة التي يدير منها فريق هديتي المتاجر والطلبات والسائقين والمدفوعات. تشمل لوحة رئيسية بالإحصائيات والرسوم البيانية، وإدارة المتاجر والطلبات مع تفاصيل كل طلب، وشاشة تسجيل دخول للمسؤول.",
+      en: { title: "Hediyti Admin Dashboard", typeLabel: "Dashboard", desc: "The admin panel the Hediyti team uses to manage stores, orders, drivers and payments. It includes a main dashboard with statistics and charts, store and order management with order details, and an admin login screen." },
+      tools: ["UI Design", "Dashboard", "Data Visualization"],
+      gradient: "linear-gradient(135deg,#7f1d4a,#f472b6)",
+      initials: "📊",
+      cover: "admin-mockup.webp",
+      images: ["admin-mockup.webp", "admin-dashboard.webp", "admin-stores.png", "admin-orders.png", "admin-order.png", "admin-login.webp"]
+    },
+    {
+      title: "هديتي — بوابة المتاجر",
+      type: "web",
+      typeLabel: "لوحة تحكم",
+      desc: "بوابة المتجر التي يدير منها صاحب المتجر طلباته ومنتجاته وفئاته ومحفظته. تشمل لوحة طلبات بإحصائيات واضحة وحالة كل طلب، وشاشة تسجيل دخول خاصة بالمتجر.",
+      en: { title: "Hediyti — Merchant Portal", typeLabel: "Dashboard", desc: "The portal where a store owner manages orders, products, categories and wallet. It includes an orders dashboard with clear statistics and order status, and a store login screen." },
+      tools: ["UI Design", "Dashboard"],
+      gradient: "linear-gradient(135deg,#be185d,#9d174d)",
+      initials: "🏪",
+      cover: "merchant-mockup.webp",
+      images: ["merchant-mockup.webp"]
+    }
+  ];
+
+  /* ===== نصوص الواجهة بالعربي والإنجليزي ===== */
+  const I18N = {
+    logo: ['شيماء<span>.</span>', 'Shimaa<span>.</span>'],
+    nav_about: ['عني', 'About'],
+    nav_services: ['خدماتي', 'Services'],
+    nav_work: ['أعمالي', 'Work'],
+    nav_process: ['طريقة عملي', 'Process'],
+    nav_contact: ['تواصل معي', 'Contact'],
+    hero_eyebrow: ['مصممة UI/UX', 'UI/UX Designer'],
+    hero_title: ['أصمم تجارب رقمية <span class="grad">تعيش في يد المستخدم</span>', 'I design digital experiences <span class="grad">people love to use</span>'],
+    hero_lead: ['أساعد الشركات والمشاريع الناشئة على بناء تطبيقات موبايل ومواقع وصفحات هبوط سهلة الاستخدام، جميلة المظهر، ومبنية على أبحاث حقيقية للمستخدم.', 'I help companies and startups build mobile apps, websites and landing pages that are easy to use, beautiful, and grounded in real user research.'],
+    hero_btn1: ['شاهدي أعمالي', 'View my work'],
+    hero_btn2: ['تواصلي معي', 'Contact me'],
+    card_tags: ['تطبيقات • مواقع • صفحات هبوط', 'Apps • Websites • Landing pages'],
+    about_eyebrow: ['عني', 'About me'],
+    about_title: ['مرحباً، أنا شيماء الحلبي', "Hi, I'm Shimaa Alhalabi"],
+    about_p1: ['مصممة واجهات وتجربة مستخدم، أؤمن أن التصميم الجيد هو الذي يختفي أمام المستخدم ويترك وراءه تجربة سلسة وواضحة.', 'A UI/UX designer who believes good design disappears, leaving behind a smooth and clear experience.'],
+    about_p2: ['أعمل مع الفرق والعملاء من الفكرة الأولى حتى الإطلاق: البحث، والـ User Flow، والـ Wireframes، والتصميم البصري، ثم تجهيز الملفات للمطورين.', 'I work with teams and clients from the first idea to launch: research, user flows, wireframes, visual design, and developer-ready handoff.'],
+    services_eyebrow: ['خدماتي', 'Services'],
+    services_title: ['ماذا أقدم؟', 'What I offer'],
+    services_lead: ['حلول تصميمية متكاملة تبدأ من فهم المستخدم وتنتهي بواجهة جاهزة للتطوير.', 'End-to-end design, from understanding the user to an interface ready for development.'],
+    s1t: ['تصميم تطبيقات الموبايل', 'Mobile app design'],
+    s1p: ['تجربة مستخدم متكاملة لتطبيقات iOS و Android مع تصميم واجهات واضح وسهل.', 'Complete user experience for iOS and Android apps, with clear and simple interfaces.'],
+    s2t: ['تصميم المواقع الإلكترونية', 'Website design'],
+    s2p: ['مواقع متجاوبة تعرض المحتوى بوضوح وتساعد الزوار على الوصول لهدفهم بسرعة.', 'Responsive websites that present content clearly and help visitors reach their goal quickly.'],
+    s3t: ['صفحات الهبوط', 'Landing pages'],
+    s3p: ['صفحات مصممة لتحويل الزوار إلى عملاء، مع تركيز على العنوان والدعوة للإجراء.', 'Pages designed to turn visitors into customers, focused on the headline and call to action.'],
+    s4t: ['تجربة المستخدم UX', 'UX experience'],
+    s4p: ['أبحاث المستخدمين، خرائط الرحلة، والنماذج الأولية (Prototypes) لاختبار الأفكار مبكراً.', 'User research, journey maps and prototypes to test ideas early.'],
+    work_eyebrow: ['أعمالي', 'Work'],
+    work_title: ['مشاريع مختارة', 'Selected projects'],
+    work_lead: ['اضغطي على أي مشروع لمعرفة الفكرة والتحديات والنتائج.', 'Click any project to see the idea, the challenges and the results.'],
+    f_all: ['الكل', 'All'],
+    f_mobile: ['تطبيقات موبايل', 'Mobile apps'],
+    f_web: ['مواقع إلكترونية', 'Websites'],
+    process_eyebrow: ['طريقة عملي', 'Process'],
+    process_title: ['من الفكرة إلى الإطلاق', 'From idea to launch'],
+    process_lead: ['عملية واضحة تضمن أن كل قرار تصميمي له سبب.', 'A clear process that makes sure every design decision has a reason.'],
+    st1t: ['الاكتشاف', 'Discovery'],
+    st1p: ['فهم الهدف، الجمهور، والمنافسين.', 'Understanding the goal, the audience and the competitors.'],
+    st2t: ['التخطيط', 'Planning'],
+    st2p: ['رحلة المستخدم والهيكل (Wireframes).', 'User journey and structure (wireframes).'],
+    st3t: ['التصميم', 'Design'],
+    st3p: ['واجهات بصرية ونظام ألوان وخطوط متناسق.', 'Visual interfaces with a consistent color and type system.'],
+    st4t: ['الاختبار والتسليم', 'Testing & handoff'],
+    st4p: ['اختبار مع المستخدمين وتسليم الملفات للمطورين.', 'User testing, then handing over files to developers.'],
+    contact_eyebrow: ['تواصل معي', 'Contact'],
+    contact_title: ['لنبدأ مشروعك', "Let's start your project"],
+    contact_lead: ['عندك فكرة تطبيق أو موقع أو صفحة هبوط؟ أرسلي لي التفاصيل وسأرد عليك خلال يومي عمل.', 'Have an app, website or landing page idea? Send me the details and I will reply within two working days.'],
+    c_mail: ['البريد الإلكتروني', 'Email'],
+    c_wa: ['واتساب', 'WhatsApp'],
+    c_dribbble: ['معرض أعمالي', 'Showcase'],
+    c_behance: ['دراسات الحالة', 'Case studies'],
+    f_name: ['الاسم', 'Name'],
+    f_name_ph: ['اسمك', 'Your name'],
+    f_email: ['البريد الإلكتروني', 'Email'],
+    f_type: ['نوع المشروع', 'Project type'],
+    opt1: ['تطبيق موبايل', 'Mobile app'],
+    opt2: ['موقع إلكتروني', 'Website'],
+    opt3: ['صفحة هبوط', 'Landing page'],
+    opt4: ['أخرى', 'Other'],
+    f_msg: ['تفاصيل المشروع', 'Project details'],
+    f_msg_ph: ['أخبرني عن مشروعك وأهدافه...', 'Tell me about your project and its goals...'],
+    btn_send: ['إرسال الرسالة', 'Send message'],
+    footer: ['© 2026 شيماء الحلبي. جميع الحقوق محفوظة.', '© 2026 Shimaa Alhalabi. All rights reserved.']
+  };
+
+  let lang = 'ar';
+  const idx = () => (lang === 'ar' ? 0 : 1);
+  // يرجع الحقل بالإنجليزي إذا كانت اللغة إنجليزي وموجود
+  const L = (p, k) => (lang === 'en' && p.en && p.en[k] ? p.en[k] : p[k]);
+
+  /* ===== عرض الأعمال ===== */
+  const grid = document.getElementById('workGrid');
+  function renderWork() {
+    grid.innerHTML = projects.map((p, i) => `
+      <article class="project" data-type="${p.type}" data-index="${i}">
+        <div class="project-thumb" style="background:${p.gradient}">${p.cover ? `<img src="${p.cover}" alt="${L(p, 'title')}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">` : p.initials}</div>
+        <div class="project-info">
+          <span class="project-tag">${L(p, 'typeLabel')}</span>
+          <h3>${L(p, 'title')}</h3>
+          <p>${p.tools.join(' • ')}</p>
+        </div>
+      </article>
+    `).join('');
+    bindProjects();
+    const active = document.querySelector('.filter.active');
+    const f = active ? active.dataset.filter : 'all';
+    document.querySelectorAll('.project').forEach(card => {
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.type !== f);
+    });
+  }
+
+  /* ===== تطبيق اللغة ===== */
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = I18N[el.dataset.i18n][idx()]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = I18N[el.dataset.i18nHtml][idx()]; });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = I18N[el.dataset.i18nPh][idx()]; });
+    document.getElementById('langBtn').textContent = lang === 'ar' ? 'English' : 'عربي';
+    renderWork();
+  }
+  document.getElementById('langBtn').addEventListener('click', () => {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    applyLang();
+  });
+
+  /* ===== الفلترة ===== */
+  document.querySelectorAll('.filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project').forEach(card => {
+        card.classList.toggle('hidden', f !== 'all' && card.dataset.type !== f);
+      });
+    });
+  });
+
+  /* ===== نافذة التفاصيل ===== */
+  const modal = document.getElementById('modal');
+  function bindProjects() {
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('click', () => {
+        const p = projects[card.dataset.index];
+        const prev = document.getElementById('modalPreview');
+        const gal = document.getElementById('modalGallery');
+        if (p.images || p.shots) {
+          prev.style.display = 'none';
+          gal.innerHTML = (p.images || []).map(s => `<img src="${s}" alt="${L(p, 'title')}">`).join('')
+            + (p.shots || []).map(s => `<div class="shot"><img src="${s}" alt="${L(p, 'title')}"></div>`).join('');
+        } else {
+          prev.style.display = '';
+          prev.style.background = p.gradient;
+          gal.innerHTML = '';
+        }
+        document.getElementById('modalTag').textContent = L(p, 'typeLabel');
+        document.getElementById('modalTitle').textContent = L(p, 'title');
+        document.getElementById('modalDesc').textContent = L(p, 'desc');
+        document.getElementById('modalChips').innerHTML = p.tools.map(t => `<span class="chip">${t}</span>`).join('');
+        modal.classList.add('open');
+      });
+    });
+  }
+  const closeModal = () => modal.classList.remove('open');
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ===== قائمة الموبايل ===== */
+  const menuBtn = document.getElementById('menuBtn');
+  const menu = document.getElementById('menu');
+  menuBtn.addEventListener('click', () => menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+
+  /* ===== نموذج التواصل (يفتح البريد) ===== */
+  document.getElementById('contactForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(e.target);
+    const subject = encodeURIComponent('طلب مشروع: ' + d.get('type'));
+    const body = encodeURIComponent(`الاسم: ${d.get('name')}\nالبريد: ${d.get('email')}\n\n${d.get('message')}`);
+    window.location.href = `mailto:shimaa.mohamedamer2003@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  /* ===== ظهور العناصر عند التمرير ===== */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); } });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  applyLang();
+</script>
 </body>
 </html>
