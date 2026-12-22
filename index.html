@@ -79,7 +79,7 @@
   .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 26px; cursor: pointer; }
 
   /* Hero */
-  .hero { padding-top: 160px; min-height: 100vh; display: flex; align-items: center; position: relative; }
+  .hero { padding-top: 160px; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
   .hero::before, .hero::after {
     content: ''; position: absolute; border-radius: 50%; filter: blur(120px); opacity: .35; z-index: -1;
   }
@@ -235,6 +235,58 @@
   .gallery .shot { flex: 0 0 auto; width: 300px; height: 420px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: #fff; }
   .gallery .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; border: 0; border-radius: 0; }
 
+  /* Bilingual spans (used in the featured section) */
+  html[lang="ar"] .en { display: none !important; }
+  html[lang="en"] .ar { display: none !important; }
+
+  /* Header gets a stronger background once the page scrolls */
+  header.scrolled { background: rgba(13,13,18,.92); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+  /* Featured case study */
+  .featured { padding-top: 40px; }
+  .featured-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .featured-shot {
+    border-radius: 28px; overflow: hidden; background: #fff7e0;
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 30px 80px rgba(181,18,75,.25);
+  }
+  .featured-shot img { width: 100%; height: 520px; object-fit: cover; object-position: top; }
+  .featured h2 { font-size: clamp(28px, 3.6vw, 40px); }
+  .featured .section-lead { color: var(--muted); font-size: 17px; margin-bottom: 30px; max-width: 560px; }
+  .modal-case { display: none; margin-bottom: 18px; }
+
+  /* Hero visual: framed portrait, floating labels, caption outside the frame */
+  .hero-visual { position: relative; width: min(100%, 420px); justify-self: center; padding: 36px 24px 0; }
+  .photo-ring {
+    position: relative; padding: 5px; border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+    background: conic-gradient(from 120deg, #60a5fa, #a78bfa, #f472b6, #fbbf24, #60a5fa);
+    box-shadow: 0 30px 80px rgba(167,139,250,.28);
+    transition: border-radius .8s ease;
+  }
+  .photo-ring:hover { border-radius: 42% 58% 46% 54% / 54% 46% 54% 46%; }
+  .hero-visual .photo-blob {
+    position: relative; width: 100%; aspect-ratio: 1/1; padding: 0; border: 0; overflow: hidden;
+    border-radius: inherit; background: var(--surface); cursor: default;
+  }
+  /* Crop tighter on the face: the source is square, so zoom and shift upward */
+  .hero-visual .photo-blob img {
+    position: static; width: 100%; height: 100%; object-fit: cover;
+    object-position: 50% 18%; transform: scale(1.18); transform-origin: 50% 30%;
+    transition: transform .8s ease;
+  }
+  .photo-ring:hover .photo-blob img { transform: scale(1.24); }
+  .float-tag {
+    position: absolute; z-index: 2; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+    background: rgba(22,22,31,.92); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 14px; font-weight: 700; color: var(--text);
+    backdrop-filter: blur(8px);
+  }
+  .float-tag::before { content: '● '; color: var(--accent-2); }
+  .tag-top { top: 16px; right: 0; }
+  .tag-left { top: 46%; left: -6px; }
+  .tag-bottom { bottom: 58px; right: 8px; }
+  .photo-caption { text-align: center; margin-top: 22px; color: var(--muted); font-size: 15px; }
+
   /* Responsive */
   @media (max-width: 1024px) {
     .services-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -247,7 +299,8 @@
     .nav ul.open { display: flex; }
     .nav ul li a { display: block; padding: 12px 0; }
     .menu-btn { display: block; }
-    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-grid, .about-grid, .contact-grid, .featured-grid { grid-template-columns: 1fr; gap: 40px; }
+    .featured-shot img { height: 420px; }
     .hero-card { aspect-ratio: 4/3; }
   }
   @media (max-width: 560px) {
@@ -287,13 +340,16 @@
         <a href="#contact" class="btn btn-ghost" data-i18n="hero_btn2">تواصلي معي</a>
       </div>
     </div>
-    <div class="hero-card photo-blob reveal">
-      <img src="shimaa.webp" alt="شيماء الحلبي">
-      <div class="photo-shade"></div>
-      <div class="photo-text">
-        <h3>UI/UX Designer</h3>
-        <p data-i18n="card_tags">تطبيقات • مواقع • صفحات هبوط</p>
+    <div class="hero-visual reveal">
+      <div class="photo-ring">
+        <div class="photo-blob">
+          <img src="shimaa.webp" alt="شيماء الحلبي, UI/UX Designer">
+        </div>
       </div>
+      <span class="float-tag tag-top">UI/UX Designer</span>
+      <span class="float-tag tag-left">Figma</span>
+      <span class="float-tag tag-bottom">Prototypes</span>
+      <p class="photo-caption" data-i18n="card_tags">تطبيقات • مواقع • صفحات هبوط</p>
     </div>
   </div>
 </section>
@@ -314,6 +370,26 @@
         <span class="chip">Design Systems</span>
         <span class="chip">Usability Testing</span>
         <span class="chip">Motion UI</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured case study -->
+<section id="featured" class="featured">
+  <div class="container featured-grid">
+    <figure class="featured-shot reveal">
+      <img src="hediyti/product.png" alt="Hediyti product details screen">
+    </figure>
+    <div class="reveal">
+      <span class="eyebrow"><span class="ar">مشروع مميز</span><span class="en">Featured project</span></span>
+      <h2><span class="ar">هديتي — اشترِ من متاجر غزة وأرسل الهدية</span><span class="en">Hediyti — buy from Gaza stores and send the gift</span></h2>
+      <p class="section-lead">
+        <span class="ar">تصميم رحلة المشتري كاملة: التصفح، اختيار الهدية، الدفع، تتبّع الطلب حتى التوصيل، ثم التقييم. مع أكثر من عشرين شاشة في الملف الواحد.</span>
+        <span class="en">I designed the full buyer journey: browsing, choosing a gift, checkout, tracking the order until delivery, then rating. More than twenty screens in one file.</span>
+      </p>
+      <div class="hero-actions">
+        <a href="hediyti-case-study.html" class="btn btn-primary"><span class="ar">اقرأ دراسة الحالة</span><span class="en">Read the case study</span></a>
       </div>
     </div>
   </div>
@@ -420,6 +496,7 @@
     <span class="project-tag" id="modalTag"></span>
     <h3 id="modalTitle"></h3>
     <p id="modalDesc"></p>
+    <a id="modalCase" class="btn btn-primary modal-case" href="#"></a>
     <div class="chips" id="modalChips"></div>
   </div>
 </div>
@@ -427,6 +504,19 @@
 <script>
   /* ===== بيانات الأعمال: عدّلي هذه القائمة بمشاريعك الحقيقية ===== */
   const projects = [
+    {
+      title: "هديتي — تجربة الشراء",
+      type: "web",
+      typeLabel: "دراسة حالة",
+      desc: "رحلة المشتري كاملة في منصة هديتي: التسجيل وتصفح المتاجر وتفاصيل المنتج والسلة والدفع، ثم تتبّع الطلب حتى التوصيل والتقييم. تشمل خريطة المسار الكاملة لـ 23 شاشة.",
+      en: { title: "Hediyti — Buyer Journey", typeLabel: "Case study", desc: "The full buyer journey on the Hediyti platform: sign-up, browsing stores, product details, cart and checkout, then tracking the order until delivery and rating. Includes the complete user flow across 23 screens." },
+      tools: ["UI/UX", "User Flow", "Figma"],
+      gradient: "linear-gradient(135deg,#b5124b,#fff7e0)",
+      initials: "🎁",
+      cover: "hediyti/product.png",
+      images: ["hediyti/home.png", "hediyti/product.png", "hediyti/checkout.png", "hediyti/track.png"],
+      caseUrl: "hediyti-case-study.html"
+    },
     {
       title: "هديتي ديلفري",
       type: "mobile",
@@ -618,6 +708,14 @@
         document.getElementById('modalTag').textContent = L(p, 'typeLabel');
         document.getElementById('modalTitle').textContent = L(p, 'title');
         document.getElementById('modalDesc').textContent = L(p, 'desc');
+        const caseLink = document.getElementById('modalCase');
+        if (p.caseUrl) {
+          caseLink.href = p.caseUrl;
+          caseLink.textContent = lang === 'en' ? 'Read the case study' : 'اقرأ دراسة الحالة';
+          caseLink.style.display = 'inline-flex';
+        } else {
+          caseLink.style.display = 'none';
+        }
         document.getElementById('modalChips').innerHTML = p.tools.map(t => `<span class="chip">${t}</span>`).join('');
         modal.classList.add('open');
       });
@@ -627,6 +725,12 @@
   document.getElementById('modalClose').addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  /* ===== تأثير الهيدر عند التمرير ===== */
+  const siteHeader = document.querySelector('header');
+  const onScroll = () => siteHeader.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   /* ===== قائمة الموبايل ===== */
   const menuBtn = document.getElementById('menuBtn');
