@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hediyti Merchant Portal — Case Study | Shimaa Alhalabi</title>
+<meta name="description" content="Case study: the Hediyti merchant portal, where store owners manage orders, products and wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0d0d12; --surface:#16161f; --surface-2:#1f1f2b; --text:#f3f3f7; --muted:#9a9aae; --accent:#a78bfa; --accent-2:#f472b6; --h-cream:#fff7e0; --h-crimson:#b5124b; --radius:20px; --max:1200px; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Cairo','Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.75; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  img { max-width:100%; display:block; }
+  .container { max-width:var(--max); margin:0 auto; padding:0 24px; }
+  section { padding:96px 0; }
+  h1,h2,h3 { line-height:1.25; font-weight:800; }
+  h2 { font-size:clamp(28px,4vw,40px); margin-bottom:14px; }
+  .eyebrow { display:inline-block; font-size:14px; font-weight:700; color:var(--accent); letter-spacing:.5px; margin-bottom:12px; }
+  .lead { color:var(--muted); font-size:18px; max-width:640px; }
+  html[lang="ar"] .en { display:none !important; }
+  html[lang="en"] .ar { display:none !important; }
+  .topbar { position:sticky; top:0; z-index:40; background:rgba(13,13,18,.8); backdrop-filter:blur(12px); border-bottom:1px solid rgba(255,255,255,.06); }
+  .topbar .container { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .back { color:var(--muted); font-weight:700; font-size:15px; transition:color .2s; }
+  .back:hover { color:var(--text); }
+  .lang-btn { background:var(--surface-2); border:1px solid rgba(255,255,255,.12); color:var(--text); padding:8px 16px; border-radius:999px; cursor:pointer; font-family:inherit; font-weight:700; font-size:14px; }
+  .lang-btn:hover { border-color:var(--accent); }
+  .hero { padding:80px 0 60px; background:radial-gradient(900px 500px at 80% -10%, rgba(181,18,75,.35), transparent 60%), var(--bg); }
+  .hero-grid { display:grid; grid-template-columns:1.1fr 1fr; gap:56px; align-items:center; }
+  .hero h1 { font-size:clamp(38px,5.5vw,62px); margin-bottom:18px; }
+  .hero h1 .grad { background:linear-gradient(135deg,#ff8fb5,#ff5c8a); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+  .chip { background:var(--surface-2); padding:7px 16px; border-radius:999px; font-size:13px; color:var(--muted); border:1px solid rgba(255,255,255,.06); }
+  .hero-shot { border-radius:28px; overflow:hidden; border:1px solid rgba(255,255,255,.08); background:var(--surface); box-shadow:0 30px 80px rgba(181,18,75,.25); }
+  .hero-shot img { width:100%; height:auto; }
+  .panel { background:var(--surface); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:32px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+  .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .panel h3 { font-size:20px; margin-bottom:8px; }
+  .panel p { color:var(--muted); font-size:15px; }
+  .label { color:var(--accent-2); font-weight:700; font-size:13px; letter-spacing:.5px; margin-bottom:8px; display:block; }
+  .screens { display:grid; grid-template-columns:repeat(4,1fr); gap:20px; align-items:start; }
+  .screen { background:#fff; border-radius:22px; overflow:hidden; border:1px solid rgba(255,255,255,.08); }
+  .screen img { width:100%; height:auto; }
+  .screen figcaption { background:var(--surface); color:var(--text); padding:14px 18px; font-size:14px; font-weight:700; }
+  .flow { display:grid; gap:18px; }
+  .phase { display:grid; grid-template-columns:180px 1fr; gap:24px; align-items:center; background:var(--surface); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:24px 28px; }
+  .phase-name { font-weight:800; font-size:18px; }
+  .phase-name small { display:block; color:var(--accent); font-size:13px; font-weight:700; margin-top:2px; }
+  .steps { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  .step { background:var(--surface-2); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:10px 16px; font-size:14px; font-weight:700; }
+  .step b { color:var(--accent-2); font-family:'Inter',sans-serif; margin-inline-end:6px; }
+  .arrow { color:var(--muted); font-size:18px; }
+  .note { grid-column:1 / -1; color:var(--muted); font-size:14px; margin-top:-6px; }
+  .decision .n { font-family:'Inter',sans-serif; font-weight:800; color:var(--h-crimson); background:var(--h-cream); width:42px; height:42px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; margin-bottom:14px; }
+  .next { text-align:center; }
+  .btn { display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:999px; font-weight:700; font-size:15px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; }
+  .btn:hover { transform:translateY(-2px); }
+  footer { padding:36px 0; border-top:1px solid rgba(255,255,255,.06); color:var(--muted); font-size:14px; }
+  @media (max-width:1024px) { .screens { grid-template-columns:repeat(2,1fr); } .grid-3 { grid-template-columns:1fr 1fr; } }
+  @media (max-width:800px) { section { padding:70px 0; } .hero-grid,.grid-2 { grid-template-columns:1fr; gap:36px; } .phase { grid-template-columns:1fr; gap:14px; } }
+  @media (max-width:560px) { .screens,.grid-3 { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container">
+    <a href="index.html#work" class="back"><span class="ar">← العودة إلى الأعمال</span><span class="en">← Back to work</span></a>
+    <button class="lang-btn" id="langBtn" aria-label="Change language">English</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="ar">دراسة حالة</span><span class="en">Case study</span></span>
+      <h1><span class="ar">بوابة المتاجر — <span class="grad">طلبات المتجر خطوة بخطوة</span></span><span class="en">Merchant portal — <span class="grad">store orders, step by step</span></span></h1>
+      <p class="lead"><span class="ar">بوابة يدير منها صاحب المتجر طلباته ومنتجاته وفئاته ومحفظته. يرى الطلبات الجديدة، ويحرّك كل طلب خطوة بخطوة حتى يصبح جاهزاً للاستلام أو يخرج للتوصيل.</span><span class="en">The portal where a store owner manages orders, products, categories and wallet. They see new orders and move each one forward step by step, until it's ready for pickup or out for delivery.</span></p>
+      <div class="meta"><span class="chip"><span class="ar">لوحة تحكم</span><span class="en">Dashboard</span></span><span class="chip"><span class="ar">إدارة الطلبات</span><span class="en">Order management</span></span><span class="chip"><span class="ar">موقع</span><span class="en">Web app</span></span></div>
+    </div>
+    <figure class="hero-shot">
+      <img src="merchant-mockup.webp" alt="Hediyti merchant portal screens" loading="eager">
+    </figure>
+  </div>
+</header>
+
+<section>
+  <div class="container grid-2">
+    <div>
+      <span class="label"><span class="ar">نظرة عامة</span><span class="en">Overview</span></span>
+      <h2><span class="ar">الهدف</span><span class="en">The goal</span></h2>
+      <p class="lead"><span class="ar">أن يتابع صاحب المتجر طلباته بسهولة، ويعرف الخطوة التالية لكل طلب.</span><span class="en">Let the store owner follow orders easily and know the next step for each one.</span></p>
+    </div>
+    <div>
+      <span class="label"><span class="ar">التحدي</span><span class="en">The challenge</span></span>
+      <h2><span class="ar">حالات كثيرة للطلب</span><span class="en">Many order statuses</span></h2>
+      <p class="lead"><span class="ar">قيد الانتظار، قيد التحضير، جاهز للاستلام، في الطريق، تم التوصيل. يجب أن تُقرأ كل حالة بسرعة من الجدول.</span><span class="en">Pending, preparing, ready for pickup, out for delivery, delivered. Each status must be readable at a glance in the table.</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="eyebrow"><span class="ar">أهم الشاشات</span><span class="en">Key screens</span></span>
+    <h2><span class="ar">الطلبات والإحصائيات</span><span class="en">Orders and statistics</span></h2>
+    <div class="screens" style="margin-top:36px">
+      <figure class="screen">
+        <img src="merchant-mockup.webp" alt="Hediyti merchant portal orders screen" loading="lazy">
+        <figcaption><span class="ar">الطلبات والإحصائيات</span><span class="en">Orders and statistics</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="eyebrow"><span class="ar">مسار المستخدم</span><span class="en">User flow</span></span>
+    <h2><span class="ar">رحلة صاحب المتجر من الطلب إلى الاستلام</span><span class="en">The store owner's journey from order to pickup</span></h2>
+    <p class="lead" style="margin-bottom:40px"><span class="ar">خطوات مبنية على الشاشات الموجودة في التصميم.</span><span class="en">Steps based on the screens in the design.</span></p>
+    <div class="flow">
+      <div class="phase">
+        <div class="phase-name"><span class="ar">الدخول</span><span class="en">Sign in</span><small><span class="ar">صفحة الدخول</span><span class="en">Login page</span></small></div>
+        <div class="steps"><span class="step"><b>01</b><span class="ar">تسجيل الدخول</span><span class="en">Login</span></span><span class="arrow">←</span><span class="step"><b>02</b><span class="ar">الرئيسية</span><span class="en">Dashboard</span></span></div>
+        
+      </div>
+      <div class="phase">
+        <div class="phase-name"><span class="ar">الطلبات</span><span class="en">Orders</span><small><span class="ar">المتابعة اليومية</span><span class="en">Daily follow-up</span></small></div>
+        <div class="steps"><span class="step"><b>03</b><span class="ar">إحصائيات: الكل، المعلّقة، قيد التحضير، المكتملة</span><span class="en">Stats: total, pending, preparing, completed</span></span><span class="arrow">←</span><span class="step"><b>04</b><span class="ar">جدول الطلبات</span><span class="en">Orders table</span></span></div>
+        
+      </div>
+      <div class="phase">
+        <div class="phase-name"><span class="ar">الإجراء</span><span class="en">Act on an order</span><small><span class="ar">في الصف نفسه</span><span class="en">On the same row</span></small></div>
+        <div class="steps"><span class="step"><b>05</b><span class="ar">بدء التحضير</span><span class="en">Start preparing</span></span><span class="arrow">←</span><span class="step"><b>06</b><span class="ar">جاهز للاستلام</span><span class="en">Ready for pickup</span></span><span class="arrow">←</span><span class="step"><b>07</b><span class="ar">عرض التفاصيل</span><span class="en">View details</span></span></div>
+        
+      </div>
+      <div class="phase">
+        <div class="phase-name"><span class="ar">الكتالوج</span><span class="en">Catalogue</span><small><span class="ar">المنتجات والفئات</span><span class="en">Products and categories</span></small></div>
+        <div class="steps"><span class="step"><b>08</b><span class="ar">إدارة المنتجات</span><span class="en">Products management</span></span><span class="arrow">←</span><span class="step"><b>09</b><span class="ar">الفئات</span><span class="en">Categories</span></span></div>
+        
+      </div>
+      <div class="phase">
+        <div class="phase-name"><span class="ar">المال والتقييم</span><span class="en">Money and feedback</span><small><span class="ar">المتابعة</span><span class="en">Follow-up</span></small></div>
+        <div class="steps"><span class="step"><b>10</b><span class="ar">المحفظة</span><span class="en">Wallet</span></span><span class="arrow">←</span><span class="step"><b>11</b><span class="ar">التقارير</span><span class="en">Reports</span></span><span class="arrow">←</span><span class="step"><b>12</b><span class="ar">المراجعات</span><span class="en">Reviews</span></span><span class="arrow">←</span><span class="step"><b>13</b><span class="ar">الدعم والإعدادات</span><span class="en">Support and settings</span></span></div>
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <span class="eyebrow"><span class="ar">قرارات التصميم</span><span class="en">Design decisions</span></span>
+    <h2><span class="ar">لماذا بنيت الواجهة هكذا</span><span class="en">Why the interface looks this way</span></h2>
+    <div class="grid-3" style="margin-top:36px">
+      <div class="panel decision">
+        <div class="n">1</div>
+        <h3><span class="ar">حالة بلون واضح</span><span class="en">Status with colour</span></h3>
+        <p><span class="ar">لكل حالة طلب شارة بلون خاص، فيمكن مسح القائمة بسرعة.</span><span class="en">Each order status has its own coloured badge, so the list can be scanned quickly.</span></p>
+      </div>
+      <div class="panel decision">
+        <div class="n">2</div>
+        <h3><span class="ar">الإجراء في الصف نفسه</span><span class="en">The next action on the same row</span></h3>
+        <p><span class="ar">أزرار مثل بدء التحضير وجاهز للاستلام موجودة في صف الطلب، فلا يحتاج صاحب المتجر إلى فتح كل طلب.</span><span class="en">Buttons like Start preparing and Ready for pickup sit on the order row, so the owner doesn't need to open each order.</span></p>
+      </div>
+      <div class="panel decision">
+        <div class="n">3</div>
+        <h3><span class="ar">المحفظة قسم مستقل</span><span class="en">Wallet as its own section</span></h3>
+        <p><span class="ar">الأرباح في عنصر مستقل بالقائمة الجانبية، منفصلة عن الطلبات.</span><span class="en">Earnings have their own sidebar item, separate from orders.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="next">
+  <div class="container">
+    <h2><span class="ar">تريد مشروعاً مشابهاً؟</span><span class="en">Want a similar project?</span></h2>
+    <p class="lead" style="margin:0 auto 30px"><span class="ar">أساعدك من البحث وخرائط الرحلة حتى تصميم الواجهات وتسليمها للمطورين.</span><span class="en">I can help from research and journey maps to interface design and developer handoff.</span></p>
+    <a class="btn" href="index.html#contact"><span class="ar">تواصل معي</span><span class="en">Get in touch</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="ar">© 2026 شيماء الحلبي. جميع الحقوق محفوظة.</span>
+    <span class="en">© 2026 Shimaa Alhalabi. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  const btn = document.getElementById('langBtn');
+  btn.addEventListener('click', () => {
+    const isAr = document.documentElement.lang === 'ar';
+    document.documentElement.lang = isAr ? 'en' : 'ar';
+    document.documentElement.dir = isAr ? 'ltr' : 'rtl';
+  });
+</script>
+</body>
+</html>
