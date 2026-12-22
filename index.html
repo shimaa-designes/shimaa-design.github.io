@@ -255,6 +255,38 @@
   .featured .section-lead { color: var(--muted); font-size: 17px; margin-bottom: 30px; max-width: 560px; }
   .modal-case { display: none; margin-bottom: 18px; }
 
+  /* Hero visual: framed portrait, floating labels, caption outside the frame */
+  .hero-visual { position: relative; width: min(100%, 420px); justify-self: center; padding: 36px 24px 0; }
+  .photo-ring {
+    position: relative; padding: 5px; border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+    background: conic-gradient(from 120deg, #60a5fa, #a78bfa, #f472b6, #fbbf24, #60a5fa);
+    box-shadow: 0 30px 80px rgba(167,139,250,.28);
+    transition: border-radius .8s ease;
+  }
+  .photo-ring:hover { border-radius: 42% 58% 46% 54% / 54% 46% 54% 46%; }
+  .hero-visual .photo-blob {
+    position: relative; width: 100%; aspect-ratio: 1/1; padding: 0; border: 0; overflow: hidden;
+    border-radius: inherit; background: var(--surface); cursor: default;
+  }
+  /* Crop tighter on the face: the source is square, so zoom and shift upward */
+  .hero-visual .photo-blob img {
+    position: static; width: 100%; height: 100%; object-fit: cover;
+    object-position: 50% 18%; transform: scale(1.18); transform-origin: 50% 30%;
+    transition: transform .8s ease;
+  }
+  .photo-ring:hover .photo-blob img { transform: scale(1.24); }
+  .float-tag {
+    position: absolute; z-index: 2; padding: 9px 16px; border-radius: 999px; white-space: nowrap;
+    background: rgba(22,22,31,.92); border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35); font-size: 14px; font-weight: 700; color: var(--text);
+    backdrop-filter: blur(8px);
+  }
+  .float-tag::before { content: '● '; color: var(--accent-2); }
+  .tag-top { top: 16px; right: 0; }
+  .tag-left { top: 46%; left: -6px; }
+  .tag-bottom { bottom: 58px; right: 8px; }
+  .photo-caption { text-align: center; margin-top: 22px; color: var(--muted); font-size: 15px; }
+
   /* Responsive */
   @media (max-width: 1024px) {
     .services-grid, .process-grid { grid-template-columns: repeat(2, 1fr); }
@@ -308,13 +340,16 @@
         <a href="#contact" class="btn btn-ghost" data-i18n="hero_btn2">تواصلي معي</a>
       </div>
     </div>
-    <div class="hero-card photo-blob reveal">
-      <img src="shimaa.webp" alt="شيماء الحلبي">
-      <div class="photo-shade"></div>
-      <div class="photo-text">
-        <h3>UI/UX Designer</h3>
-        <p data-i18n="card_tags">تطبيقات • مواقع • صفحات هبوط</p>
+    <div class="hero-visual reveal">
+      <div class="photo-ring">
+        <div class="photo-blob">
+          <img src="shimaa.webp" alt="شيماء الحلبي, UI/UX Designer">
+        </div>
       </div>
+      <span class="float-tag tag-top">UI/UX Designer</span>
+      <span class="float-tag tag-left">Figma</span>
+      <span class="float-tag tag-bottom">Prototypes</span>
+      <p class="photo-caption" data-i18n="card_tags">تطبيقات • مواقع • صفحات هبوط</p>
     </div>
   </div>
 </section>
