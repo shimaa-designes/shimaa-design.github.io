@@ -199,6 +199,13 @@
   }
   input:focus, textarea:focus { border-color: var(--accent); }
   textarea { min-height: 140px; resize: vertical; }
+  .form-status { font-size: 15px; min-height: 1.5em; color: var(--muted); }
+  .form-status.ok { color: #4ade80; font-weight: 700; }
+  .form-status.err { color: #f87171; font-weight: 700; }
+  .mail-app-link { color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; justify-self: center; }
+  .mail-app-link:hover { color: var(--text); }
+  html[lang="ar"] .en { display: none !important; }
+  html[lang="en"] .ar { display: none !important; }
 
   footer { padding: 40px 0; border-top: 1px solid rgba(255,255,255,.06); color: var(--muted); font-size: 14px; }
   footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
@@ -476,7 +483,12 @@
       <label><span data-i18n="f_msg">تفاصيل المشروع</span>
         <textarea name="message" required data-i18n-ph="f_msg_ph" placeholder="أخبرني عن مشروعك وأهدافه..."></textarea>
       </label>
+      <input type="hidden" name="access_key" value="aeb56b35-7ed9-450c-a6a3-2ec2d03b0c46">
+      <input type="hidden" name="subject" value="رسالة جديدة من موقع شيماء">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
       <button class="btn btn-primary" type="submit" style="justify-content:center" data-i18n="btn_send">إرسال الرسالة</button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      <a href="#" class="mail-app-link" id="mailAppLink"><span class="ar">أو افتح تطبيق البريد في جهازك</span><span class="en">Or open your email app</span></a>
     </form>
   </div>
 </section>
@@ -741,13 +753,47 @@
   menuBtn.addEventListener('click', () => menu.classList.toggle('open'));
   menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
 
-  /* ===== نموذج التواصل (يفتح البريد) ===== */
-  document.getElementById('contactForm').addEventListener('submit', e => {
+  /* ===== نموذج التواصل: يرسل الرسالة إلى البريد مباشرة (Web3Forms) ===== */
+  const contactForm = document.getElementById('contactForm');
+  const formStatus = document.getElementById('formStatus');
+  const mailAppLink = document.getElementById('mailAppLink');
+  const T = {
+    sending: ['جارٍ الإرسال...', 'Sending...'],
+    ok: ['تم إرسال رسالتك بنجاح. سأرد عليك قريباً.', 'Your message was sent. I will reply soon.'],
+    err: ['تعذّر الإرسال. جرّب مرة أخرى أو استخدم تطبيق البريد.', 'Could not send. Try again or use your email app.']
+  };
+  const msg = key => T[key][idx()];
+  const mailtoFrom = d => `mailto:shimaa.mohamedamer2003@gmail.com?subject=${encodeURIComponent('طلب مشروع: ' + d.get('type'))}&body=${encodeURIComponent(`الاسم: ${d.get('name')}\nالبريد: ${d.get('email')}\n\n${d.get('message')}`)}`;
+
+  contactForm.addEventListener('submit', async e => {
     e.preventDefault();
-    const d = new FormData(e.target);
-    const subject = encodeURIComponent('طلب مشروع: ' + d.get('type'));
-    const body = encodeURIComponent(`الاسم: ${d.get('name')}\nالبريد: ${d.get('email')}\n\n${d.get('message')}`);
-    window.location.href = `mailto:shimaa.mohamedamer2003@gmail.com?subject=${subject}&body=${body}`;
+    const btn = contactForm.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    formStatus.className = 'form-status';
+    formStatus.textContent = msg('sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(contactForm)
+      });
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message || 'failed');
+      contactForm.reset();
+      formStatus.className = 'form-status ok';
+      formStatus.textContent = msg('ok');
+    } catch (err) {
+      formStatus.className = 'form-status err';
+      formStatus.textContent = msg('err');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* رابط اختياري: يفتح تطبيق البريد في جهاز الزائر بالرسالة نفسها */
+  mailAppLink.addEventListener('click', e => {
+    e.preventDefault();
+    window.location.href = mailtoFrom(new FormData(contactForm));
   });
 
   /* ===== ظهور العناصر عند التمرير ===== */
