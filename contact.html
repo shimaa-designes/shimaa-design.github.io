@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Shimaa Elhalabi</title>
-<meta name="description" content="Start a project inquiry with Shimaa Elhalabi, UI/UX designer in Gaza, Palestine.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Contact | Shimaa Elhalabi</title>
+<meta name="description" content="Contact Shimaa Elhalabi, UI/UX designer in Gaza, about a website, mobile app, research or redesign project.">
+<link rel="icon" href="assets/Shimaa-SE-Navy.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Readex+Pro:wght@400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container nav">
-    <a href="index.html" class="brand" aria-label="Shimaa Elhalabi — home">
-      <!-- PLACEHOLDER: replace the SE mark with the supplied SE logo -->
-      <span class="brand-mark">SE</span>
-      <span class="en">Shimaa Elhalabi</span><span class="ar">شيماء الحلبي</span>
+    <a href="index.html" class="brand" aria-label="Shimaa Elhalabi, home">
+      <img src="assets/Shimaa-SE-Navy.png" alt="" width="46" height="46">
+      <span class="brand-name"><span class="en">Shimaa Elhalabi</span><span class="ar">شيماء الحلبي</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html"><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
@@ -27,11 +26,11 @@
       <li><a href="skills.html"><span class="en">Skills</span><span class="ar">المهارات</span></a></li>
       <li><a href="portfolio.html"><span class="en">Portfolio</span><span class="ar">أعمالي</span></a></li>
       <li><a href="contact.html" aria-current="page"><span class="en">Contact</span><span class="ar">تواصل معي</span></a></li>
-      <li class="mobile-only"><a href="contact.html" class="btn btn-primary"><span class="en">Let's Work Together</span><span class="ar">لنتعاون معًا</span></a></li>
+      <li class="mobile-only"><a href="contact.html" class="btn btn-primary"><span class="en">Let’s talk</span><span class="ar">تواصل معي</span></a></li>
     </ul>
     <div class="nav-end">
       <button class="lang-btn" type="button">عربي</button>
-      <a href="contact.html" class="btn btn-primary nav-cta"><span class="en">Let's Work Together</span><span class="ar">لنتعاون معًا</span></a>
+      <a href="contact.html" class="btn btn-primary btn-sm nav-cta"><span class="en">Let’s talk</span><span class="ar">تواصل معي</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -39,77 +38,76 @@
 
 <main>
 
-<section class="hero" style="padding-bottom:56px">
-  <div class="container grid-2" style="align-items:start">
+<section class="hero" style="padding-bottom:96px">
+  <div class="container contact-grid">
     <div class="reveal">
       <span class="eyebrow"><span class="en">Contact</span><span class="ar">تواصل معي</span></span>
-      <h1 style="font-size:clamp(40px,5vw,60px)"><span class="en">Let's create something <span class="accent">meaningful</span>.</span><span class="ar">لنصنع شيئاً <span class="accent">ذا معنى</span>.</span></h1>
-      <p class="lead" style="margin-top:24px"><span class="en">Choose the kind of project, tell me a little about it, and I'll reply within two working days.</span><span class="ar">اختر نوع المشروع، وأخبرني قليلاً عنه، وسأرد عليك خلال يومي عمل.</span></p>
+      <h1 style="font-size:clamp(42px,5.4vw,64px)"><span class="en">Tell me what you’re <span style="font-style:italic">building</span>.</span><span class="ar">أخبرني بما <span>تبنيه</span>.</span></h1>
+      <p class="lead" style="margin-top:28px"><span class="en">Choose the service, describe the project and where your users need help. I reply within two working days.</span><span class="ar">اختر الخدمة، وصف المشروع، وأين يحتاج مستخدموك إلى مساعدة. أرد خلال يومي عمل.</span></p>
 
-      <div class="socials" aria-label="Contact links">
-        <a href="mailto:shimaa.mohamedamer2003@gmail.com">Email</a>
-        <a href="https://wa.me/970569423284" target="_blank" rel="noopener">WhatsApp</a>
-        <!-- PLACEHOLDER: add LinkedIn, Instagram, X and GitHub links here once they are supplied. -->
-      </div>
+      <ul class="contact-list">
+        <li><span class="en">Email</span><span class="ar">البريد الإلكتروني</span><a href="mailto:shimaa.mohamedamer2003@gmail.com">shimaa.mohamedamer2003@gmail.com</a></li>
+        <li><span class="en">WhatsApp</span><span class="ar">واتساب</span><a href="https://wa.me/970569423284" target="_blank" rel="noopener">+970 56 942 3284</a></li>
+        <!-- PLACEHOLDER: LinkedIn, Upwork, Instagram and X links go here once supplied. -->
+      </ul>
     </div>
 
-    <div class="card reveal">
+    <div class="reveal">
       <form class="form" id="inquiryForm" novalidate>
         <input type="hidden" name="access_key" value="aeb56b35-7ed9-450c-a6a3-2ec2d03b0c46">
-        <input type="hidden" name="subject" value="استفسار مشروع جديد من موقع شيماء">
+        <input type="hidden" name="subject" value="New project inquiry from shimaa site">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
 
-        <fieldset style="border:0">
-          <legend style="font-weight:700; color:var(--navy); margin-bottom:12px"><span class="en">Project type</span><span class="ar">نوع المشروع</span></legend>
-          <div class="choices">
-            <label><input type="radio" name="project_type" value="Website Design" checked><span><span class="en">Website Design</span><span class="ar">تصميم موقع</span></span></label>
-            <label><input type="radio" name="project_type" value="Mobile App Design"><span><span class="en">Mobile App Design</span><span class="ar">تصميم تطبيق</span></span></label>
-            <label><input type="radio" name="project_type" value="UI Redesign"><span><span class="en">UI Redesign</span><span class="ar">إعادة تصميم</span></span></label>
-            <label><input type="radio" name="project_type" value="UX Consultation"><span><span class="en">UX Consultation</span><span class="ar">استشارة UX</span></span></label>
-            <label><input type="radio" name="project_type" value="Collaboration"><span><span class="en">Collaboration</span><span class="ar">تعاون</span></span></label>
-            <label><input type="radio" name="project_type" value="Other"><span><span class="en">Other</span><span class="ar">أخرى</span></span></label>
+        <fieldset style="border:0; display:grid; gap:12px">
+          <legend style="font-weight:700; font-size:15px; margin-bottom:12px"><span class="en">Service</span><span class="ar">الخدمة</span></legend>
+          <div class="form-row">
+            <div class="field">
+              <label for="s1" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s1" type="radio" name="service" value="Website Design" checked> <span class="en">Website design</span><span class="ar">تصميم موقع</span></label>
+            </div>
+            <div class="field">
+              <label for="s2" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s2" type="radio" name="service" value="Mobile App Design"> <span class="en">Mobile app design</span><span class="ar">تصميم تطبيق</span></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="s3" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s3" type="radio" name="service" value="UX Research"> <span class="en">UX research</span><span class="ar">بحث تجربة المستخدم</span></label>
+            </div>
+            <div class="field">
+              <label for="s4" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s4" type="radio" name="service" value="Wireframes and Prototypes"> <span class="en">Wireframes &amp; prototypes</span><span class="ar">الهياكل والنماذج</span></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="s5" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s5" type="radio" name="service" value="UI Redesign"> <span class="en">UI redesign</span><span class="ar">إعادة تصميم الواجهات</span></label>
+            </div>
+            <div class="field">
+              <label for="s6" style="display:flex; gap:10px; align-items:center; font-weight:600"><input id="s6" type="radio" name="service" value="Other"> <span class="en">Something else</span><span class="ar">شيء آخر</span></label>
+            </div>
           </div>
         </fieldset>
 
         <div class="form-row">
           <div class="field">
-            <label for="fullName"><span class="en">Full Name *</span><span class="ar">الاسم الكامل *</span></label>
-            <input id="fullName" name="name" type="text" autocomplete="name" required>
+            <label for="name"><span class="en">Name *</span><span class="ar">الاسم *</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
             <span class="error" aria-live="polite"></span>
           </div>
           <div class="field">
-            <label for="email"><span class="en">Email Address *</span><span class="ar">البريد الإلكتروني *</span></label>
+            <label for="email"><span class="en">Email *</span><span class="ar">البريد الإلكتروني *</span></label>
             <input id="email" name="email" type="email" autocomplete="email" required>
             <span class="error" aria-live="polite"></span>
           </div>
         </div>
 
         <div class="field">
-          <label for="company"><span class="en">Company Name <span class="opt">(optional)</span></span><span class="ar">اسم الشركة <span class="opt">(اختياري)</span></span></label>
-          <input id="company" name="company" type="text" autocomplete="organization">
+          <label for="message"><span class="en">Project description *</span><span class="ar">وصف المشروع *</span></label>
+          <textarea id="message" name="message" required></textarea>
           <span class="error" aria-live="polite"></span>
         </div>
 
         <div class="field">
-          <label for="description"><span class="en">Project Description *</span><span class="ar">وصف المشروع *</span></label>
-          <textarea id="description" name="message" required></textarea>
-          <span class="error" aria-live="polite"></span>
+          <button class="btn btn-primary" id="submitBtn" type="submit" style="justify-self:start"><span class="en">Send message</span><span class="ar">أرسل الرسالة</span></button>
         </div>
-
-        <div class="form-row">
-          <div class="field">
-            <label for="budget"><span class="en">Estimated Budget <span class="opt">(optional)</span></span><span class="ar">الميزانية التقريبية <span class="opt">(اختياري)</span></span></label>
-            <input id="budget" name="budget" type="text">
-            <span class="error" aria-live="polite"></span>
-          </div>
-          <div class="field">
-            <label for="timeline"><span class="en">Preferred Timeline <span class="opt">(optional)</span></span><span class="ar">الإطار الزمني المفضل <span class="opt">(اختياري)</span></span></label>
-            <input id="timeline" name="timeline" type="text">
-            <span class="error" aria-live="polite"></span>
-          </div>
-        </div>
-
-        <button class="btn btn-primary" id="submitBtn" type="submit"><span class="en">Send Project Inquiry</span><span class="ar">أرسل استفسار المشروع</span></button>
         <p class="status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -119,9 +117,25 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <p>© 2026 Shimaa Elhalabi · شيماء الحلبي</p>
-    <p><span class="en">Gaza, Palestine</span><span class="ar">غزة، فلسطين</span></p>
+  <div class="container grid">
+    <div><img src="assets/Shimaa-Logo.png" alt="Shimaa Elhalabi, UI/UX Designer" width="160"></div>
+    <ul>
+      <li><a href="index.html"><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
+      <li><a href="about.html"><span class="en">About</span><span class="ar">عني</span></a></li>
+      <li><a href="services.html"><span class="en">Services</span><span class="ar">الخدمات</span></a></li>
+      <li><a href="skills.html"><span class="en">Skills</span><span class="ar">المهارات</span></a></li>
+      <li><a href="portfolio.html"><span class="en">Portfolio</span><span class="ar">الأعمال</span></a></li>
+      <li><a href="contact.html"><span class="en">Contact</span><span class="ar">التواصل</span></a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:shimaa.mohamedamer2003@gmail.com">shimaa.mohamedamer2003@gmail.com</a></li>
+      <li><a href="https://wa.me/970569423284" target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><span class="en">Gaza, Palestine</span><span class="ar">غزة، فلسطين</span></li>
+    </ul>
+  </div>
+  <div class="container foot-bottom">
+    <span>© <span data-year></span> Shimaa Elhalabi</span>
+    <span><span class="en">Designed in Gaza</span><span class="ar">صُمّم في غزة</span></span>
   </div>
 </footer>
 

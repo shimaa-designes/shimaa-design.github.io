@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- PLACEHOLDER: replace with the supplied SE monogram -->
-  <rect width="64" height="64" rx="32" fill="#FAF9F6"/>
-  <circle cx="32" cy="32" r="27" fill="none" stroke="#39765E" stroke-width="3"/>
-  <text x="32" y="39" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="22" fill="#313C6E">SE</text>
-</svg>

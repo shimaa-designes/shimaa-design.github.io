@@ -1,11 +1,13 @@
-/* Shared behaviour for every page: language, navigation, reveal, filters, contact form. */
+/* Shared behaviour: language (remembered), mobile menu, reveal, case-study role tabs,
+   service pre-selection on the contact form, and the Web3Forms inquiry form. */
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ----- Language (EN left-to-right, AR right-to-left), remembered across pages ----- */
-  var saved = null;
-  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  /* Year in footer */
+  document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  /* Language: EN is the default, AR switches to RTL. Choice is kept across pages. */
   function setLang(lang) {
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
@@ -13,25 +15,29 @@
       b.textContent = lang === 'ar' ? 'English' : 'عربي';
       b.setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
     });
-    try { localStorage.setItem('lang', lang); } catch (e) {}
+    try { localStorage.setItem('shimaa-lang', lang); } catch (e) {}
   }
+  var saved = null;
+  try { saved = localStorage.getItem('shimaa-lang'); } catch (e) {}
   setLang(saved === 'ar' ? 'ar' : 'en');
   document.querySelectorAll('.lang-btn').forEach(function (b) {
     b.addEventListener('click', function () { setLang(root.lang === 'ar' ? 'en' : 'ar'); });
   });
 
-  /* ----- Mobile menu ----- */
+  /* Mobile menu, closes with Escape and on link click */
   var menuBtn = document.getElementById('menuBtn');
   var links = document.getElementById('navLinks');
-  if (menuBtn && links) {
-    menuBtn.addEventListener('click', function () {
-      var open = links.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
-    });
+  function setMenu(open) {
+    if (!links || !menuBtn) return;
+    links.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
   }
+  if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!links.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+  if (links) links.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-  /* ----- Reveal on scroll ----- */
-  var items = document.querySelectorAll('.reveal, .draw-path');
+  /* Reveal on scroll */
+  var items = document.querySelectorAll('.reveal, .draw');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(function (el) { el.classList.add('visible'); });
   } else {
@@ -39,40 +45,68 @@
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add('visible'); io.unobserve(en.target); }
       });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     items.forEach(function (el) { io.observe(el); });
   }
 
-  /* ----- Portfolio filters ----- */
-  var filterBtns = document.querySelectorAll('.filter');
-  var cards = document.querySelectorAll('.work[data-kind]');
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-filter');
-      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      cards.forEach(function (c) {
-        var kinds = c.getAttribute('data-kind').split(' ');
-        c.hidden = !(f === 'all' || kinds.indexOf(f) !== -1);
+  /* Case study: role tabs (Customer, Courier, Merchant, Admin). Keeps the hash in sync. */
+  var tabs = document.querySelectorAll('.role-tab');
+  if (tabs.length) {
+    var roles = Array.prototype.map.call(tabs, function (t) { return t.getAttribute('data-role'); });
+    function showRole(role, push) {
+      if (roles.indexOf(role) === -1) role = roles[0];
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-role') === role;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      document.querySelectorAll('.role-panel').forEach(function (p) {
+        p.hidden = p.getAttribute('data-role') !== role;
+      });
+      if (push && history.replaceState) history.replaceState(null, '', '#' + role);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { showRole(t.getAttribute('data-role'), true); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var next = (i + (e.key === 'ArrowRight' ? 1 : roles.length - 1)) % roles.length;
+        tabs[next].focus();
+        showRole(roles[next], true);
       });
     });
-  });
+    showRole(location.hash.replace('#', ''), false);
+    window.addEventListener('hashchange', function () { showRole(location.hash.replace('#', ''), false); });
+  }
 
-  /* ----- Contact form: validation, loading, success and error states ----- */
+  /* Contact form */
   var form = document.getElementById('inquiryForm');
   if (!form) return;
+
+  /* Pre-select a service when the link came from a service card: contact.html?service=ux-research */
+  var SERVICE_VALUES = {
+    'website': 'Website Design',
+    'mobile-app': 'Mobile App Design',
+    'ux-research': 'UX Research',
+    'prototype': 'Wireframes and Prototypes',
+    'redesign': 'UI Redesign'
+  };
+  var wanted = SERVICE_VALUES[new URLSearchParams(location.search).get('service')];
+  if (wanted) {
+    var radio = form.querySelector('input[name="service"][value="' + wanted + '"]');
+    if (radio) radio.checked = true;
+  }
 
   var MSG = {
     required: ['هذا الحقل مطلوب.', 'This field is required.'],
     email: ['أدخل بريداً إلكترونياً صحيحاً.', 'Enter a valid email address.'],
     sending: ['جارٍ الإرسال...', 'Sending...'],
-    ok: ['تم إرسال استفسارك بنجاح. سأرد عليك خلال يومي عمل.', 'Your inquiry was sent. I will reply within two working days.'],
+    ok: ['تم إرسال رسالتك. سأرد عليك خلال يومي عمل.', 'Your message was sent. I will reply within two working days.'],
     err: ['تعذّر الإرسال. حاول مرة أخرى، أو راسلني مباشرة عبر البريد.', 'Could not send. Please try again, or email me directly.']
   };
-  var t = function (k) { return MSG[k][root.lang === 'ar' ? 0 : 1]; };
+  function t(k) { return MSG[k][root.lang === 'ar' ? 0 : 1]; }
 
-  function fieldOf(input) { return input.closest('.field'); }
   function setError(input, key) {
-    var field = fieldOf(input);
+    var field = input.closest('.field');
     var box = field.querySelector('.error');
     field.classList.toggle('invalid', !!key);
     input.setAttribute('aria-invalid', String(!!key));

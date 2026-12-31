@@ -3,22 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shimaa Elhalabi — UI/UX Designer</title>
-<meta name="description" content="Shimaa Elhalabi is a UI/UX designer based in Gaza, Palestine, designing clear websites and mobile applications.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Shimaa Elhalabi | UI/UX Designer</title>
+<meta name="description" content="Shimaa Elhalabi is a UI/UX designer from Gaza, Palestine, designing websites and mobile apps that are clear and easy to use.">
+<link rel="icon" href="assets/Shimaa-SE-Navy.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Readex+Pro:wght@400;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container nav">
-    <a href="index.html" class="brand" aria-label="Shimaa Elhalabi — home">
-      <!-- PLACEHOLDER: replace the SE mark with the supplied SE logo -->
-      <span class="brand-mark">SE</span>
-      <span class="en">Shimaa Elhalabi</span><span class="ar">شيماء الحلبي</span>
+    <a href="index.html" class="brand" aria-label="Shimaa Elhalabi, home">
+      <img src="assets/Shimaa-SE-Navy.png" alt="" width="46" height="46">
+      <span class="brand-name"><span class="en">Shimaa Elhalabi</span><span class="ar">شيماء الحلبي</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="index.html" aria-current="page"><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
@@ -27,11 +26,11 @@
       <li><a href="skills.html"><span class="en">Skills</span><span class="ar">المهارات</span></a></li>
       <li><a href="portfolio.html"><span class="en">Portfolio</span><span class="ar">أعمالي</span></a></li>
       <li><a href="contact.html"><span class="en">Contact</span><span class="ar">تواصل معي</span></a></li>
-      <li class="mobile-only"><a href="contact.html" class="btn btn-primary"><span class="en">Let's Work Together</span><span class="ar">لنتعاون معًا</span></a></li>
+      <li class="mobile-only"><a href="contact.html" class="btn btn-primary"><span class="en">Let’s talk</span><span class="ar">تواصل معي</span></a></li>
     </ul>
     <div class="nav-end">
       <button class="lang-btn" type="button">عربي</button>
-      <a href="contact.html" class="btn btn-primary nav-cta"><span class="en">Let's Work Together</span><span class="ar">لنتعاون معًا</span></a>
+      <a href="contact.html" class="btn btn-primary btn-sm nav-cta"><span class="en">Let’s talk</span><span class="ar">تواصل معي</span></a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -39,184 +38,105 @@
 
 <main>
 
-<!-- 1. Hero -->
+<!-- Hero: introduction only, no projects -->
 <section class="hero">
-  <div class="container grid-2">
+  <div class="container grid">
     <div class="reveal">
-      <p class="hero-intro"><span class="en">Hi, I'm Shimaa Elhalabi.</span><span class="ar">مرحباً، أنا شيماء الحلبي.</span></p>
       <h1>
-        <span class="en">I design clear and <span class="accent">meaningful</span> digital experiences.</span>
-        <span class="ar">أصمّم تجارب رقمية واضحة <span class="accent">وسهلة</span> الاستخدام.</span>
+        <span class="en">Hi, I’m <span class="hero-name">Shimaa Elhalabi.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M2 9 C 80 2, 200 14, 298 6" stroke="#DDB578" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span></span>
+        <span class="ar">مرحبًا، أنا <span class="hero-name">شيماء الحلبي.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path class="draw" d="M2 9 C 80 2, 200 14, 298 6" stroke="#DDB578" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span></span>
       </h1>
-      <p class="lead" style="margin-top:24px">
-        <span class="en">I'm a UI/UX designer who turns complex user journeys into simple, thoughtful interfaces for websites and mobile applications.</span>
-        <span class="ar">أنا شيماء الحلبي، مصممة واجهات وتجربة مستخدم، أحوّل الأفكار المعقدة إلى واجهات بسيطة ومدروسة للمواقع والتطبيقات.</span>
+      <p class="hero-role"><span class="en">UI/UX Designer</span><span class="ar">مصممة واجهات وتجربة مستخدم</span></p>
+      <p class="lead">
+        <span class="en">I design websites and mobile apps. I like figuring out where people get stuck and making the next step easier to find.</span>
+        <span class="ar">أصمّم مواقع وتطبيقات، وبحب أكتشف وين بيتردّد المستخدم وكيف أخلي الخطوة الجايّة أوضح.</span>
       </p>
       <div class="hero-actions">
-        <a href="portfolio.html" class="btn btn-primary"><span class="en">Explore My Work</span><span class="ar">استعرض أعمالي</span></a>
-        <a href="contact.html" class="btn btn-ghost"><span class="en">Let's Talk</span><span class="ar">تواصل معي</span></a>
+        <a href="contact.html" class="btn btn-primary"><span class="en">Let’s work together</span><span class="ar">خلّينا نتعاون</span></a>
+        <a href="services.html" class="btn btn-ghost"><span class="en">Explore my services</span><span class="ar">اكتشف خدماتي</span></a>
+      </div>
+      <div class="traits">
+        <div class="trait">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 5 C 11 5, 8 11, 8 16 C 8 21, 12 23, 13 27 H 23 C 24 23, 28 21, 28 16 C 28 11, 25 5, 18 5 Z"/><path class="deco" d="M14 31 H 22"/></svg>
+          <span><span class="en">Creative thinking</span><span class="ar">تفكير إبداعي</span></span>
+        </div>
+        <div class="trait">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="11"/><path d="M18 7 V 18 L 25 22"/><path class="deco" d="M4 18 H 7 M29 18 H 32"/></svg>
+          <span><span class="en">Problem solving</span><span class="ar">حل المشكلات</span></span>
+        </div>
+        <div class="trait">
+          <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="16" cy="16" r="9"/><path d="M23 23 L 31 31"/><path class="deco" d="M11 16 H 21"/></svg>
+          <span><span class="en">Attention to detail</span><span class="ar">الاهتمام بالتفاصيل</span></span>
+        </div>
       </div>
     </div>
-    <div class="hero-visual reveal" aria-hidden="false">
-      <div class="blob" aria-hidden="true"></div>
-      <img class="device" src="hediyti-mockup.webp" alt="Hediyti delivery app screens shown on phones" width="1536" height="1024">
-      <svg class="hero-butterfly ill" viewBox="0 0 100 80" aria-hidden="true">
-        <path d="M50 40 C30 10 5 15 10 35 C14 50 35 48 50 40Z"/>
-        <path d="M50 40 C70 10 95 15 90 35 C86 50 65 48 50 40Z"/>
-        <path d="M50 40 C40 55 32 68 27 72 M50 40 C60 55 68 68 73 72"/>
-      </svg>
-      <svg class="hero-rays ill-yellow" viewBox="0 0 80 80" aria-hidden="true">
-        <path d="M40 8 V22 M10 40 H24 M16 16 L26 26 M64 16 L54 26"/>
-      </svg>
+
+    <div class="portrait reveal" aria-label="Portrait placeholder">
+      <!-- PLACEHOLDER: replace with an approved photo of Shimaa when supplied. Until then the SE mark is shown. -->
+      <div class="arch">
+        <img src="assets/Shimaa-SE-Navy.png" alt="SE monogram" width="300" height="210">
+      </div>
+      <div class="place">
+        <span class="en">Gaza, Palestine</span><span class="ar">غزة، فلسطين</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 2. Selected work -->
-<section id="work">
-  <div class="container">
-    <div class="reveal" style="max-width:640px; margin-bottom:48px">
-      <span class="eyebrow"><span class="en">Selected work</span><span class="ar">أعمال مختارة</span></span>
-      <h2><span class="en">Projects that <span class="accent">solve</span> real problems</span><span class="ar">مشاريع تحلّ <span class="accent">مشكلات</span> حقيقية</span></h2>
-      <p class="lead"><span class="en">Each case study shows the problem, the research, and the design decisions behind the final screens.</span><span class="ar">كل دراسة حالة تعرض المشكلة والبحث والقرارات التصميمية وراء الشاشات النهائية.</span></p>
-    </div>
-    <div class="work-grid">
-      <article class="work reveal">
-        <div class="work-media"><img src="hediyti/home.png" alt="Hediyti home screen" loading="lazy"></div>
-        <div class="work-body">
-          <span class="work-type"><span class="en">Graduation project · Web and mobile</span><span class="ar">مشروع تخرّج · ويب وموبايل</span></span>
-          <h3><span class="en">Hediyti — Multi-vendor Gift Marketplace</span><span class="ar">هديتي — منصة هدايا متعددة المتاجر</span></h3>
-          <p><span class="en">Customers discover gifts from local stores in Gaza, place orders, and follow their delivery status.</span><span class="ar">يكتشف العملاء الهدايا من متاجر محلية في غزة، ويطلبون، ويتابعون حالة التوصيل.</span></p>
-          <div class="tags"><span class="tag">UI/UX</span><span class="tag">User flow</span><span class="tag">Figma</span></div>
-          <a href="hediyti-case-study.html" class="text-link"><span class="en">View Case Study</span><span class="ar">اعرض دراسة الحالة</span></a>
-        </div>
-      </article>
-      <article class="work reveal">
-        <div class="work-media"><img src="hediyti-mockup.webp" alt="Hediyti Delivery app screens" loading="lazy"></div>
-        <div class="work-body">
-          <span class="work-type"><span class="en">Mobile app</span><span class="ar">تطبيق موبايل</span></span>
-          <h3><span class="en">Hediyti Delivery — driver app</span><span class="ar">هديتي ديلفري — تطبيق السائق</span></h3>
-          <p><span class="en">Drivers need to see the active delivery and reach the right address quickly, while on the move.</span><span class="ar">يحتاج السائق إلى رؤية التوصيلة النشطة والوصول إلى العنوان الصحيح بسرعة، وهو في الطريق.</span></p>
-          <div class="tags"><span class="tag">Mobile UI</span><span class="tag">Navigation</span><span class="tag">Prototyping</span></div>
-          <a href="case-delivery.html" class="text-link"><span class="en">View Case Study</span><span class="ar">اعرض دراسة الحالة</span></a>
-        </div>
-      </article>
-    </div>
-    <div class="reveal" style="margin-top:40px; text-align:center">
-      <a href="portfolio.html" class="btn btn-ghost"><span class="en">See all projects</span><span class="ar">كل المشاريع</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 3. About preview -->
-<section>
-  <div class="container grid-2">
+<!-- About preview -->
+<section style="padding-top:0">
+  <div class="container split">
     <div class="reveal">
       <span class="eyebrow"><span class="en">About me</span><span class="ar">عني</span></span>
-      <h2><span class="en">Curious about <span class="accent">how</span> people think</span><span class="ar">فضول لفهم <span class="accent">طريقة</span> تفكير الناس</span></h2>
-      <p class="lead" style="margin-bottom:16px"><span class="en">Hi, I'm Shimaa, a UI/UX designer based in Gaza, Palestine. I enjoy understanding how people think, exploring different solutions, and designing interfaces that make everyday tasks easier.</span><span class="ar">مرحباً، أنا شيماء، مصممة واجهات وتجربة مستخدم من غزة، فلسطين. أحب فهم طريقة تفكير الناس، واستكشاف الحلول المختلفة، وتصميم واجهات تجعل المهام اليومية أسهل.</span></p>
-      <p class="lead"><span class="en">My background in Applied Information Technology helps me connect creative design with technical thinking.</span><span class="ar">خلفيتي في تكنولوجيا المعلومات التطبيقية تساعدني على الربط بين التصميم الإبداعي والتفكير التقني.</span></p>
-      <a href="about.html" class="btn btn-primary" style="margin-top:32px"><span class="en">More About Me</span><span class="ar">تعرّف عليّ أكثر</span></a>
+      <h2><span class="en">A designer who likes to understand how people think.</span><span class="ar">مصممة تحب أن تفهم طريقة تفكير الناس.</span></h2>
     </div>
-    <div class="reveal" style="display:grid; place-items:center">
-      <svg class="ill" viewBox="0 0 320 260" width="320" height="260" aria-hidden="true" style="max-width:100%">
-        <rect x="40" y="40" width="240" height="170" rx="18"/>
-        <path d="M40 74 H280"/>
-        <circle cx="62" cy="57" r="4"/><circle cx="78" cy="57" r="4"/><circle cx="94" cy="57" r="4"/>
-        <rect x="64" y="96" width="92" height="64" rx="10"/>
-        <path d="M176 100 H256 M176 120 H236 M176 150 H256 M176 170 H220"/>
-        <path d="M108 226 C150 240 190 240 230 226" class="ill-dots"/>
-      </svg>
-    </div>
-  </div>
-</section>
-
-<!-- 4. Services -->
-<section>
-  <div class="container">
-    <div class="reveal" style="max-width:640px; margin-bottom:48px">
-      <span class="eyebrow"><span class="en">Services</span><span class="ar">خدماتي</span></span>
-      <h2><span class="en">What I can design for you</span><span class="ar">ما الذي أستطيع تصميمه لك</span></h2>
-    </div>
-    <div class="grid-4">
-      <article class="card service reveal">
-        <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="48" height="34" rx="6"/><path d="M8 22 H56 M24 54 H40 M32 46 V54"/></svg>
-        <h3><span class="en">Website UI/UX Design</span><span class="ar">تصميم واجهات وتجربة المواقع</span></h3>
-        <p><span class="en">Clear pages that help visitors find what they need and act on it.</span><span class="ar">صفحات واضحة تساعد الزائر على إيجاد ما يحتاجه واتخاذ الخطوة التالية.</span></p>
-        <a href="services.html#websites" class="text-link"><span class="en">Learn More</span><span class="ar">اعرف المزيد</span></a>
-      </article>
-      <article class="card service reveal">
-        <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="6"/><path d="M30 14 H34 M28 50 H36"/></svg>
-        <h3><span class="en">Mobile App Design</span><span class="ar">تصميم تطبيقات الموبايل</span></h3>
-        <p><span class="en">Thumb-friendly screens for iOS and Android, from first idea to handoff.</span><span class="ar">شاشات مريحة للاستخدام بالإبهام لنظامي iOS وAndroid، من الفكرة الأولى حتى التسليم.</span></p>
-        <a href="services.html#mobile" class="text-link"><span class="en">Learn More</span><span class="ar">اعرف المزيد</span></a>
-      </article>
-      <article class="card service reveal">
-        <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="10" width="20" height="16" rx="3"/><rect x="36" y="38" width="20" height="16" rx="3"/><path d="M28 18 H40 Q44 18 44 22 V38"/></svg>
-        <h3><span class="en">Wireframing & Prototyping</span><span class="ar">الهيكل والنماذج التفاعلية</span></h3>
-        <p><span class="en">Sketches and interactive prototypes to test ideas before the visual design starts.</span><span class="ar">مخططات ونماذج تفاعلية لاختبار الأفكار قبل بدء التصميم البصري.</span></p>
-        <a href="services.html#prototyping" class="text-link"><span class="en">Learn More</span><span class="ar">اعرف المزيد</span></a>
-      </article>
-      <article class="card service reveal">
-        <svg class="ill" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52 L20 30 L38 12 L52 26 L34 44 Z"/><path d="M34 16 L48 30"/></svg>
-        <h3><span class="en">UI Redesign & UX Improvements</span><span class="ar">إعادة تصميم الواجهات وتحسين التجربة</span></h3>
-        <p><span class="en">Review an existing product, find where people get stuck, and improve it.</span><span class="ar">مراجعة منتج موجود، وتحديد مواضع تعثر المستخدمين، ثم تحسينه.</span></p>
-        <a href="services.html#redesign" class="text-link"><span class="en">Learn More</span><span class="ar">اعرف المزيد</span></a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 5. Process -->
-<section>
-  <div class="container">
-    <div class="reveal" style="max-width:640px; margin-bottom:56px">
-      <span class="eyebrow"><span class="en">My process</span><span class="ar">طريقة عملي</span></span>
-      <h2><span class="en">Five steps, one clear path</span><span class="ar">خمس خطوات في مسار واضح</span></h2>
-    </div>
-    <div class="process">
-      <svg class="process-path ill-dots draw-path" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 20 C 120 -10, 240 50, 360 20 S 600 -10, 720 20 S 900 50, 1000 20"/>
-      </svg>
-      <div class="step reveal"><div class="step-num">01</div><h3><span class="en">Understand</span><span class="ar">الفهم</span></h3><p><span class="en">Understanding the client, business goals, and users.</span><span class="ar">فهم العميل وأهداف العمل والمستخدمين.</span></p></div>
-      <div class="step reveal"><div class="step-num">02</div><h3><span class="en">Define</span><span class="ar">التحديد</span></h3><p><span class="en">Identifying the main user problems and priorities.</span><span class="ar">تحديد أهم مشكلات المستخدمين والأولويات.</span></p></div>
-      <div class="step reveal"><div class="step-num">03</div><h3><span class="en">Explore</span><span class="ar">الاستكشاف</span></h3><p><span class="en">Creating user flows, sketches, and wireframes.</span><span class="ar">إنشاء مسارات المستخدم والرسومات الأولية والهياكل.</span></p></div>
-      <div class="step reveal"><div class="step-num">04</div><h3><span class="en">Design</span><span class="ar">التصميم</span></h3><p><span class="en">Building consistent interfaces and interactive prototypes.</span><span class="ar">بناء واجهات متناسقة ونماذج تفاعلية.</span></p></div>
-      <div class="step reveal"><div class="step-num">05</div><h3><span class="en">Refine</span><span class="ar">التحسين</span></h3><p><span class="en">Reviewing the experience, incorporating feedback, and improving the final design.</span><span class="ar">مراجعة التجربة، وتطبيق الملاحظات، وتحسين التصميم النهائي.</span></p></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Skills preview -->
-<section>
-  <div class="container grid-2" style="align-items:start">
     <div class="reveal">
-      <span class="eyebrow"><span class="en">Skills & tools</span><span class="ar">المهارات والأدوات</span></span>
-      <h2><span class="en">Built in <span class="accent">Figma</span></span><span class="ar">أعمل على <span class="accent">Figma</span></span></h2>
-      <p class="lead"><span class="en">Figma is my main design tool, for research artefacts, flows, components and prototypes.</span><span class="ar">Figma هي أداتي الأساسية للتصميم، لملفات البحث والمسارات والمكونات والنماذج التفاعلية.</span></p>
-      <a href="skills.html" class="text-link" style="margin-top:24px"><span class="en">All skills and tools</span><span class="ar">كل المهارات والأدوات</span></a>
-    </div>
-    <div class="reveal stack">
-      <div class="card skill-group">
-        <h3><span class="en">UX Design</span><span class="ar">تصميم تجربة المستخدم</span></h3>
-        <ul class="chip-list"><li>User Flows</li><li>Information Architecture</li><li>Wireframing</li><li>User Research</li><li>Usability Evaluation</li></ul>
-      </div>
-      <div class="card skill-group">
-        <h3><span class="en">UI Design</span><span class="ar">تصميم الواجهات</span></h3>
-        <ul class="chip-list"><li>Visual Hierarchy</li><li>Typography</li><li>Color Systems</li><li>Responsive Design</li><li>Components</li></ul>
-      </div>
+      <p class="lead">
+        <span class="en">I’m a UI/UX designer from Gaza with a background in Applied Information Technology at Al-Aqsa University. What draws me to design is the moment a confusing task starts to make sense.</span>
+        <span class="ar">أنا مصممة واجهات وتجربة مستخدم من غزة، ودرستُ تكنولوجيا المعلومات التطبيقية في جامعة الأقصى. ما يجذبني إلى التصميم هو اللحظة التي تصبح فيها المهمة المعقدة مفهومة.</span>
+      </p>
+      <a href="about.html" class="text-link" style="margin-top:28px"><span class="en">More about me</span><span class="ar">المزيد عني</span></a>
     </div>
   </div>
 </section>
 
-<!-- 7. Contact CTA -->
+<!-- Services preview -->
 <section style="padding-top:0">
   <div class="container">
-    <div class="cta-band reveal">
-      <svg class="ill" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" style="margin:0 auto 20px"><path d="M6 30 L58 10 L40 56 L30 38 Z"/><path d="M30 38 L58 10"/></svg>
-      <h2><span class="en">Have an idea in mind?</span><span class="ar">عندك فكرة في بالك؟</span></h2>
-      <p><span class="en">Let's explore how thoughtful design can bring it to life.</span><span class="ar">لنستكشف معاً كيف يمكن للتصميم المدروس أن يحوّلها إلى واقع.</span></p>
-      <a href="contact.html" class="btn btn-primary"><span class="en">Let's Work Together</span><span class="ar">لنتعاون معًا</span></a>
+    <div class="section-head reveal">
+      <span class="eyebrow"><span class="en">Services</span><span class="ar">الخدمات</span></span>
+      <h2><span class="en">What I can design for you.</span><span class="ar">ما الذي أستطيع تصميمه لك.</span></h2>
+    </div>
+    <div class="services">
+      <article class="service reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="22" rx="3"/><path d="M5 15 H35 M14 36 H26 M20 30 V36"/></svg>
+        <h3><span class="en">Website Design</span><span class="ar">تصميم المواقع</span></h3>
+        <p><span class="en">Organising pages and designing responsive interfaces for desktop and mobile.</span><span class="ar">تنظيم صفحات الموقع وتصميم واجهات متجاوبة للحاسوب والهاتف.</span></p>
+      </article>
+      <article class="service reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="4" width="16" height="32" rx="3"/><path d="M18 31 H22"/></svg>
+        <h3><span class="en">Mobile App Design</span><span class="ar">تصميم تطبيقات الموبايل</span></h3>
+        <p><span class="en">Designing a task’s path and its screens, including empty, error and success states.</span><span class="ar">تصميم مسار المهمة وشاشاتها، بما فيها حالات الفراغ والخطأ والنجاح.</span></p>
+      </article>
+      <article class="service reveal">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="14" r="6"/><circle cx="28" cy="26" r="6"/><path d="M19 14 H 26 Q 28 14 28 16 V 20"/></svg>
+        <h3><span class="en">UX Research</span><span class="ar">بحث تجربة المستخدم</span></h3>
+        <p><span class="en">Setting research questions, preparing interview guides and summarising the notes within an agreed scope.</span><span class="ar">تحديد أسئلة البحث، وإعداد دليل المقابلات، وتلخيص الملاحظات ضمن نطاق متفق عليه.</span></p>
+      </article>
+    </div>
+    <div class="reveal" style="margin-top:44px">
+      <a href="services.html" class="text-link"><span class="en">All services</span><span class="ar">كل الخدمات</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- Closing invitation -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="reveal" style="background:var(--ivory); border-radius:28px; padding:72px 48px; text-align:center">
+      <h2><span class="en">Have a project in mind?</span><span class="ar">عندك مشروع في بالك؟</span></h2>
+      <p class="lead" style="margin:14px auto 34px"><span class="en">Tell me what you’re building and where your users need help.</span><span class="ar">أخبرني بما تبنيه، وأين يحتاج مستخدموك إلى مساعدة.</span></p>
+      <a href="contact.html" class="btn btn-primary"><span class="en">Let’s talk</span><span class="ar">تواصل معي</span></a>
     </div>
   </div>
 </section>
@@ -224,9 +144,26 @@
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <p>© 2026 Shimaa Elhalabi · شيماء الحلبي</p>
-    <p><span class="en">Gaza, Palestine</span><span class="ar">غزة، فلسطين</span></p>
+  <div class="container grid">
+    <div><img src="assets/Shimaa-Logo.png" alt="Shimaa Elhalabi, UI/UX Designer" width="160"></div>
+    <ul>
+      <li><a href="index.html"><span class="en">Home</span><span class="ar">الرئيسية</span></a></li>
+      <li><a href="about.html"><span class="en">About</span><span class="ar">عني</span></a></li>
+      <li><a href="services.html"><span class="en">Services</span><span class="ar">الخدمات</span></a></li>
+      <li><a href="skills.html"><span class="en">Skills</span><span class="ar">المهارات</span></a></li>
+      <li><a href="portfolio.html"><span class="en">Portfolio</span><span class="ar">الأعمال</span></a></li>
+      <li><a href="contact.html"><span class="en">Contact</span><span class="ar">التواصل</span></a></li>
+    </ul>
+    <ul>
+      <li><a href="mailto:shimaa.mohamedamer2003@gmail.com">shimaa.mohamedamer2003@gmail.com</a></li>
+      <li><a href="https://wa.me/970569423284" target="_blank" rel="noopener">WhatsApp</a></li>
+      <!-- PLACEHOLDER: LinkedIn, Upwork, Instagram and X links go here once supplied. -->
+      <li><span class="en">Gaza, Palestine</span><span class="ar">غزة، فلسطين</span></li>
+    </ul>
+  </div>
+  <div class="container foot-bottom">
+    <span>© <span data-year></span> Shimaa Elhalabi</span>
+    <span><span class="en">Designed in Gaza</span><span class="ar">صُمّم في غزة</span></span>
   </div>
 </footer>
 
